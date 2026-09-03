@@ -19,12 +19,13 @@
     --text-sub:#94A3B8;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;overflow-x:hidden;width:100%;}
   body{
     background:var(--bg);
     color:var(--text);
     font-family:'Poppins',sans-serif;
     overflow-x:hidden;
+    width:100%;
   }
   a{text-decoration:none;color:inherit;}
   ul{list-style:none;}
@@ -108,6 +109,7 @@
     padding:160px 0 60px;
     text-align:center;
     position:relative;
+    overflow:hidden;
   }
   .page-hero::before{
     content:'';
