@@ -378,6 +378,76 @@
     html{scroll-behavior:auto;}
     *,*::before,*::after{animation:none !important;transition:none !important;}
   }
+
+  /* HERO — composición basada en la referencia visual */
+  .site-header .container{max-width:1580px;padding-left:5%;padding-right:5%;}
+  .nav{min-height:104px;gap:24px;}
+  .logo{font-size:36px;letter-spacing:-.055em;}
+  .nav-menu ul{gap:clamp(24px,3vw,54px);}
+  .nav-menu li a{font-size:18px;font-weight:400;}
+  .nav-menu li a[aria-current="true"]{color:var(--pink);}
+  .nav-cta-desk{min-height:54px;padding:12px 24px;font-size:16px;border-width:1.5px;}
+  .hero{padding:0;min-height:calc(100svh - 104px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;}
+  .hero-grid{width:100%;max-width:1580px;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:0;min-height:calc(100svh - 104px);padding:62px 5% 46px;}
+  .hero-grid>div:first-child{position:relative;z-index:2;}
+  .hero .glow-a{width:760px;height:760px;right:-280px;top:45%;transform:translateY(-50%);--o:.14;}
+  .hero .glow-b{width:650px;height:650px;left:-420px;bottom:-430px;--o:.34;}
+  .hero-eyebrow{font-size:18px;letter-spacing:.30em;color:var(--text);margin-bottom:34px;max-width:600px;}
+  .hero-eyebrow::after{background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0));flex:1;max-width:320px;}
+  .hero-brand{font-family:var(--font-logo);font-size:clamp(104px,11vw,184px);font-weight:700;line-height:.88;letter-spacing:-.075em;color:#fff;margin:0 0 26px;white-space:nowrap;}
+  .hero-brand .dot{color:var(--pink);}
+  .hero-sub{font-size:clamp(30px,3.65vw,59px);font-weight:300;line-height:1.08;letter-spacing:-.045em;color:#fff;margin:0;white-space:nowrap;}
+  .hero-sub strong{display:block;color:var(--pink);font-weight:600;}
+  .hero-lead{max-width:32em;margin-top:32px;font-size:clamp(17px,1.5vw,24px);line-height:1.35;color:var(--text-2);}
+  .hero-actions{margin-top:52px;gap:22px;}
+  .hero-actions .btn{min-height:60px;padding:16px 38px;font-size:17px;}
+  .hero-art{height:100%;min-height:650px;margin:0 -8% 0 -2%;filter:drop-shadow(0 0 42px rgba(237,147,177,.08));}
+  .hero-art svg{overflow:visible;width:112%;height:112%;inset:-6% -6% auto auto;}
+  .hero-art .curve{stroke-width:1.35;}
+  .hero-art .spark{filter:drop-shadow(0 0 18px rgba(237,147,177,.55));}
+  .scroll-cue{padding:0 0 28px;position:absolute;bottom:16px;left:50%;transform:translateX(-50%);}
+  .scroll-cue a{width:42px;height:64px;}
+  @media(max-width:1100px){
+    .site-header .container{padding-left:4%;padding-right:4%;}
+    .nav{min-height:84px;}
+    .logo{font-size:30px;}
+    .nav-menu ul{gap:22px;}
+    .nav-menu li a{font-size:15px;}
+    .nav-cta-desk{font-size:14px;padding:10px 16px;}
+    .hero{min-height:calc(100svh - 84px);}
+    .hero-grid{min-height:calc(100svh - 84px);padding:44px 4% 54px;}
+    .hero-brand{font-size:clamp(86px,10vw,130px);}
+    .hero-sub{font-size:clamp(28px,3.6vw,42px);}
+    .hero-art{min-height:500px;}
+    .hero-actions{margin-top:34px;}
+    .hero-actions .btn{padding:14px 25px;}
+  }
+  @media(max-width:899px){
+    .nav{min-height:76px;}
+    .site-header .container{padding-left:var(--gutter);padding-right:var(--gutter);}
+    .hero{min-height:auto;padding-top:0;}
+    .hero-grid{grid-template-columns:1fr;min-height:auto;padding:58px var(--gutter) 26px;}
+    .hero-brand{font-size:clamp(94px,16vw,150px);}
+    .hero-sub{font-size:clamp(32px,6vw,48px);white-space:normal;}
+    .hero-lead{font-size:18px;margin-top:24px;}
+    .hero-art{min-height:380px;height:390px;margin:-6px -10px 0;}
+    .hero-art svg{width:100%;height:100%;inset:0;}
+    .hero .glow-a{right:-300px;top:65%;transform:none;}
+    .scroll-cue{display:none;}
+  }
+  @media(max-width:599px){
+    .nav{min-height:70px;}
+    .logo{font-size:28px;}
+    .hero-grid{padding-top:48px;}
+    .hero-eyebrow{font-size:12px;letter-spacing:.25em;margin-bottom:26px;}
+    .hero-brand{font-size:clamp(78px,19vw,112px);margin-bottom:22px;}
+    .hero-sub{font-size:clamp(27px,7vw,36px);line-height:1.12;}
+    .hero-lead{font-size:16px;margin-top:22px;}
+    .hero-actions{margin-top:30px;gap:12px;}
+    .hero-actions .btn{min-height:52px;padding:13px 20px;font-size:14px;}
+    .hero-art{height:280px;min-height:260px;margin-top:4px;}
+  }
+
 </style>
 </head>
 <body>
@@ -397,15 +467,14 @@
       <ul>
         <li><a href="#inicio" aria-current="true">Inicio</a></li>
         <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#trabajos">Trabajos</a></li>
-        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#sobre-mi">Sobre nosotros</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
-      <a href="#contacto" class="btn btn-line nav-cta">Empezar proyecto
+      <a href="#contacto" class="btn btn-line nav-cta">Solicitar proyecto
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
-    <a href="#contacto" class="btn btn-line nav-cta-desk">Empezar proyecto
+    <a href="#contacto" class="btn btn-line nav-cta-desk">Solicitar proyecto
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
   </nav>
@@ -419,15 +488,15 @@
   <div class="glow glow-b" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div>
-      <p class="label hero-eyebrow">Diseño web · Corrientes</p>
-      <h1 class="hero-title" id="hero-titulo">Vertex<span class="dot">.</span></h1>
-      <p class="hero-sub">Diseño y desarrollo<br><strong>sitios web.</strong></p>
-      <p class="hero-lead">Webs claras, lindas y que funcionan. Para que tus clientes te encuentren.</p>
+      <p class="label hero-eyebrow">DESARROLLO WEB</p>
+      <h1 class="hero-brand" id="hero-titulo">Vertex<span class="dot">.</span></h1>
+      <p class="hero-sub">Diseñamos y desarrollamos <strong>sitios web.</strong></p>
+      <p class="hero-lead">Tu idea, nuestra tecnología.<br>Soluciones digitales a medida.</p>
       <div class="hero-actions">
-        <a href="#contacto" class="btn btn-pink">Empezar proyecto
+        <a href="#contacto" class="btn btn-pink">Comenzar proyecto
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="#trabajos" class="btn btn-outline">Ver trabajos</a>
+        <a href="#sobre-mi" class="btn btn-outline">Conocenos</a>
       </div>
     </div>
     <!-- Dos curvas que se cruzan: el cruce es el vértice -->
