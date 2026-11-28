@@ -1,764 +1,739 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0F172A">
+<meta name="theme-color" content="#13111C">
 <title>Vertex — Diseño web en Corrientes</title>
-<meta name="description" content="Soy Sofía y diseño webs a medida en Corrientes: sitios simples, lindos y pensados para que tus clientes te escriban, compren o pidan turno.">
+<meta name="description" content="Diseño sitios claros, lindos y que funcionan en Corrientes: para que tus clientes te escriban, te pidan turno o te compren.">
 <link rel="canonical" href="https://bogadosofia.github.io/Vertex/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vertex">
 <meta property="og:locale" content="es_AR">
 <meta property="og:url" content="https://bogadosofia.github.io/Vertex/">
 <meta property="og:title" content="Vertex — Diseño web en Corrientes">
-<meta property="og:description" content="Webs simples, lindas y que funcionan para tu negocio. Diseño sitios a medida pensados para que tus clientes te escriban, compren o pidan turno.">
+<meta property="og:description" content="Webs que conectan tu negocio con tus clientes. Diseño sitios claros, lindos y que funcionan.">
 <meta property="og:image" content="https://bogadosofia.github.io/Vertex/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo de Vertex">
+<meta property="og:image:alt" content="Vertex. Webs que conectan tu negocio con tus clientes.">
 <meta name="twitter:card" content="summary_large_image">
+<!-- TODO VERTEX: cuando tengas los archivos finales del logo y el monograma, reemplazar los íconos de icons/ y og-image.png (hoy están generados con la tipografía Syne). -->
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Syne:wght@700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0F172A;
-    --surface:#1E293B;
-    --support:#334155;
-    --primary:#3B82F6;       /* acentos, íconos y bordes */
-    --primary-btn:#2563EB;   /* fondo de botones con texto blanco (AA 5.2:1) */
-    --primary-btn-hover:#1D4ED8;
-    --secondary:#60A5FA;
-    --text:#F8FAFC;
-    --text-sub:#A3B1C6;      /* gris sobre fondo oscuro: 7.9:1 en bg y 6.5:1 en tarjetas */
+    /* Marca Vertex */
+    --bg:#13111C;
+    --card:#1C1928;
+    --chip:#2A2540;          /* chips y campos */
+    --border:#2E2A42;
+    --text:#EEEDFE;
+    --text-body:#C9C6DC;     /* párrafos */
+    --text-soft:#A9A6BF;
+    --accent:#8B83E8;        /* botones y links */
+    --accent-hover:#A49DF0;
+    --on-accent:#13111C;     /* texto sobre botones */
+    --pink:#ED93B1;          /* detalles y etiquetas. TODO VERTEX: confirmar el código final del rosa */
+    --field-border:#6B6589;  /* borde de campos: 3:1 sobre las tarjetas, para que se distingan */
+    --error:#F4A3A3;
+    --success:#9BE3B5;
+
+    --font-title:'Syne', system-ui, sans-serif;
+    --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --h1:38px; --h2:28px; --h3:22px;
+    --radius:20px;
+    --pill:999px;
+    --gutter:16px;
+    --section:88px;
   }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;overflow-x:hidden;width:100%;scroll-padding-top:80px;}
+  @media (min-width:768px){
+    :root{ --h1:48px; --h2:34px; --gutter:32px; --section:120px; }
+  }
+  @media (min-width:1100px){
+    :root{ --h1:56px; --h2:40px; --section:144px; }
+  }
+
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;}
   body{
     background:var(--bg);
-    color:var(--text);
-    font-family:'Poppins',sans-serif;
+    color:var(--text-body);
+    font-family:var(--font-body);
+    font-size:17px;
+    line-height:1.6;
     overflow-x:hidden;
-    width:100%;
   }
-  a{text-decoration:none;color:inherit;}
-  ul{list-style:none;}
   img{max-width:100%;display:block;}
-  .container{
-    max-width:1180px;
-    margin:0 auto;
-    padding:0 32px;
-  }
-  :focus-visible{outline:3px solid var(--secondary);outline-offset:3px;border-radius:6px;}
+  a{color:var(--accent);}
+  ul,ol{list-style:none;}
+  h1,h2,h3{font-family:var(--font-title);font-weight:700;color:var(--text);line-height:1.12;letter-spacing:-0.01em;}
+  h1{font-size:var(--h1);}
+  h2{font-size:var(--h2);}
+  h3{font-size:var(--h3);line-height:1.25;}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  :focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px;}
 
-  /* NAV */
-  header{
-    position:fixed;
-    top:0;left:0;right:0;
-    z-index:100;
-    backdrop-filter:blur(12px);
-    background:rgba(15,23,42,0.85);
-    border-bottom:1px solid rgba(148,163,184,0.1);
-  }
-  nav{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:18px 32px;
-    max-width:1180px;
-    margin:0 auto;
-    position:relative;
-  }
-  .logo{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    font-weight:700;
-    font-size:20px;
-    letter-spacing:2px;
-  }
-  .logo svg{width:28px;height:28px;}
-  .nav-links{
-    display:flex;
-    gap:36px;
-    font-size:14px;
-    font-weight:500;
-    color:var(--text-sub);
-  }
-  .nav-links a{transition:color .25s ease;}
-  .nav-links a:hover{color:var(--text);}
-  .nav-cta{
-    background:var(--primary-btn);
-    color:#fff;
-    padding:10px 22px;
-    border-radius:8px;
-    font-size:14px;
-    font-weight:600;
-    transition:background .25s ease, transform .25s ease;
-  }
-  .nav-cta:hover{background:var(--primary-btn-hover);transform:translateY(-1px);}
-  .nav-links-cta{display:none;}
-  .menu-toggle{
-    display:none;
-    background:none;
-    border:none;
-    color:var(--text);
-    cursor:pointer;
-    padding:6px;
-    width:44px;height:44px;
-    align-items:center;
-    justify-content:center;
-  }
-  .menu-toggle svg{width:24px;height:24px;}
-  .menu-toggle .bar{
-    transition:transform .3s ease, opacity .2s ease;
-    transform-box:fill-box;
-    transform-origin:center;
-  }
-  .menu-toggle.open .bar1{transform:translateY(6px) rotate(45deg);}
-  .menu-toggle.open .bar2{opacity:0;}
-  .menu-toggle.open .bar3{transform:translateY(-6px) rotate(-45deg);}
+  .skip{position:absolute;left:var(--gutter);top:-60px;z-index:200;background:var(--accent);color:var(--on-accent);padding:12px 20px;border-radius:var(--pill);font-weight:600;text-decoration:none;}
+  .skip:focus{top:12px;}
 
-  /* HERO */
-  .hero{
-    display:flex;
-    align-items:center;
-    position:relative;
-    overflow:hidden;
-    padding:170px 0 90px;
-  }
-  .hero::before{
-    content:'';
-    position:absolute;
-    top:-10%;right:-10%;
-    width:600px;height:600px;
-    background:radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%);
-    pointer-events:none;
-  }
-  .hero::after{
-    content:'';
-    position:absolute;
-    bottom:-15%;left:-10%;
-    width:500px;height:500px;
-    background:radial-gradient(circle, rgba(96,165,250,0.10) 0%, transparent 70%);
-    pointer-events:none;
-  }
-  .hero-inner{
-    max-width:1180px;
-    margin:0 auto;
-    padding:0 32px;
-    text-align:center;
-    position:relative;
-    z-index:2;
-  }
-  .hero-eyebrow{
+  .container{max-width:1180px;margin:0 auto;padding:0 var(--gutter);}
+  section{padding:var(--section) 0 0;}
+
+  .label{
     display:inline-block;
     font-size:13px;
     font-weight:600;
-    letter-spacing:3px;
+    letter-spacing:.14em;
     text-transform:uppercase;
-    color:var(--secondary);
-    margin-bottom:20px;
-    animation:fadeUp .8s ease both;
+    color:var(--pink);
+    margin-bottom:16px;
   }
-  .hero h1{
-    font-size:clamp(34px,5.6vw,60px);
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head p{margin-top:16px;}
+
+  /* Logo */
+  .logo{
+    font-family:var(--font-title);
     font-weight:700;
-    line-height:1.15;
-    max-width:860px;
-    margin:0 auto 22px;
-    animation:fadeUp .8s ease .1s both;
+    font-size:26px;
+    line-height:1;
+    color:var(--text);
+    text-decoration:none;
+    letter-spacing:-0.01em;
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
   }
-  .hero h1 span{color:var(--secondary);}
-  .hero p{
-    font-size:18px;
-    color:var(--text-sub);
-    max-width:580px;
-    margin:0 auto 38px;
-    animation:fadeUp .8s ease .2s both;
-  }
-  .hero-buttons{
-    display:flex;
-    gap:18px;
-    justify-content:center;
-    flex-wrap:wrap;
-    animation:fadeUp .8s ease .3s both;
-  }
+  .dot{color:var(--pink);}
+
+  /* Botones */
   .btn{
     display:inline-flex;
     align-items:center;
+    justify-content:center;
     gap:8px;
-    padding:15px 28px;
-    border-radius:10px;
-    font-weight:600;
-    font-size:15px;
-    transition:all .25s ease;
-    cursor:pointer;
-    border:1px solid transparent;
-  }
-  .btn svg{width:16px;height:16px;transition:transform .25s ease;}
-  .btn:hover svg{transform:translateX(3px);}
-  .btn-primary{
-    background:var(--primary-btn);
-    color:#fff;
-    box-shadow:0 8px 24px rgba(37,99,235,0.35);
-  }
-  .btn-primary:hover{background:var(--primary-btn-hover);transform:translateY(-2px);box-shadow:0 12px 30px rgba(37,99,235,0.45);}
-  .btn-secondary{
-    background:transparent;
-    color:var(--text);
-    border:1px solid #475569;
-  }
-  .btn-secondary:hover{border-color:var(--primary);background:rgba(59,130,246,0.08);transform:translateY(-2px);}
-
-  /* Solo se mueve: el contenido nunca arranca invisible ni apagado */
-  @keyframes fadeUp{
-    from{transform:translateY(16px);}
-    to{transform:translateY(0);}
-  }
-
-  /* SECTION SHARED */
-  section{padding:80px 0;}
-  .section-tag{
-    color:var(--secondary);
-    font-size:13px;
-    font-weight:600;
-    letter-spacing:3px;
-    text-transform:uppercase;
-    display:block;
-    text-align:center;
-    margin-bottom:12px;
-  }
-  .section-title{
-    font-size:clamp(26px,4vw,40px);
-    font-weight:700;
-    text-align:center;
-    max-width:660px;
-    margin:0 auto 16px;
-    line-height:1.25;
-  }
-  .section-sub{
-    text-align:center;
-    color:var(--text-sub);
+    min-height:48px;
+    padding:12px 26px;
+    border-radius:var(--pill);
+    font-family:var(--font-body);
     font-size:16px;
-    max-width:560px;
-    margin:0 auto 44px;
+    font-weight:600;
+    line-height:1.2;
+    text-decoration:none;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:background-color .2s ease, border-color .2s ease, transform .2s ease;
   }
-  /* Reveal: solo un desplazamiento suave. Sin JS o con movimiento reducido, no pasa nada y todo se ve igual. */
-  .js .reveal{transform:translateY(18px);transition:transform .7s ease;}
-  .js .reveal.visible{transform:none;}
+  .btn svg{width:18px;height:18px;flex:none;}
+  .btn-primary{background:var(--accent);color:var(--on-accent);}
+  .btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px);}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border);}
+  .btn-ghost:hover{border-color:var(--accent);}
+  .btn[disabled]{opacity:.7;cursor:wait;transform:none;}
 
-  /* SERVICES */
-  .services{
-    background:linear-gradient(180deg, transparent, rgba(30,41,59,0.4), transparent);
+  /* HEADER */
+  .site-header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(19,17,28,.88);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
   }
-  .services-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:24px;
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;}
+  .menu-toggle{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:44px;height:44px;
+    background:none;border:1px solid var(--border);border-radius:var(--pill);
+    color:var(--text);cursor:pointer;
   }
-  .service-card{
-    background:var(--surface);
-    border:1px solid rgba(148,163,184,0.1);
-    border-radius:16px;
-    padding:30px 26px;
-    transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  .menu-toggle svg{width:22px;height:22px;}
+  .menu-toggle .bar{transition:transform .25s ease, opacity .2s ease;transform-box:fill-box;transform-origin:center;}
+  .menu-toggle[aria-expanded="true"] .bar1{transform:translateY(6px) rotate(45deg);}
+  .menu-toggle[aria-expanded="true"] .bar2{opacity:0;}
+  .menu-toggle[aria-expanded="true"] .bar3{transform:translateY(-6px) rotate(-45deg);}
+  .nav-menu{
+    position:absolute;top:100%;left:0;right:0;
+    background:var(--bg);
+    border-bottom:1px solid var(--border);
+    padding:8px var(--gutter) 24px;
+    display:none;
   }
-  .service-card:hover{
-    transform:translateY(-6px);
-    border-color:rgba(59,130,246,0.4);
-    box-shadow:0 16px 40px rgba(0,0,0,0.35);
+  .nav-menu.open{display:block;}
+  .nav-menu ul{display:flex;flex-direction:column;}
+  .nav-menu li a{
+    display:flex;align-items:center;min-height:52px;
+    color:var(--text);text-decoration:none;font-size:17px;
+    border-bottom:1px solid var(--border);
   }
-  .service-icon{
-    width:48px;height:48px;
-    border-radius:12px;
-    background:rgba(59,130,246,0.12);
+  .nav-menu .btn{width:100%;margin-top:20px;}
+  @media (min-width:860px){
+    .menu-toggle{display:none;}
+    .nav-menu{position:static;display:flex;align-items:center;gap:36px;padding:0;background:none;border:0;}
+    .nav-menu ul{flex-direction:row;gap:32px;}
+    .nav-menu li a{border:0;min-height:44px;font-size:15px;color:var(--text-body);transition:color .2s ease;}
+    .nav-menu li a:hover{color:var(--text);}
+    .nav-menu .btn{width:auto;margin:0;min-height:44px;padding:10px 22px;font-size:15px;}
+  }
+
+  /* HERO */
+  .hero{padding-top:56px;}
+  .hero-grid{display:grid;gap:40px;align-items:center;}
+  .hero h1{max-width:13ch;}
+  .hero-sub{margin-top:20px;font-size:18px;max-width:34em;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;}
+  .hero-mark{
+    position:relative;
+    aspect-ratio:1/1;
+    max-width:440px;
+    width:100%;
+    justify-self:center;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
     display:flex;align-items:center;justify-content:center;
-    margin-bottom:20px;
-  }
-  .service-icon svg{width:24px;height:24px;stroke:var(--secondary);}
-  .service-card h3{font-size:18px;font-weight:600;margin-bottom:10px;}
-  .service-card p{font-size:14px;color:var(--text-sub);line-height:1.6;}
-
-  /* PORTFOLIO */
-  .portfolio-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:24px;
-  }
-  .project-card{
-    display:flex;
-    flex-direction:column;
-    border-radius:16px;
     overflow:hidden;
-    background:var(--surface);
-    border:1px solid rgba(148,163,184,0.12);
-    transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
   }
-  .project-card:hover{transform:translateY(-6px);border-color:rgba(59,130,246,0.4);box-shadow:0 16px 40px rgba(0,0,0,0.35);}
-  .project-shot{aspect-ratio:16/10;overflow:hidden;background:var(--support);}
-  .project-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease;}
-  .project-card:hover .project-shot img{transform:scale(1.04);}
-  .project-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1;}
-  .project-type{font-size:12px;font-weight:600;color:var(--secondary);letter-spacing:1px;text-transform:uppercase;}
-  .project-name{font-size:19px;font-weight:600;}
-  .project-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
-  .project-tags li{font-size:12px;font-weight:500;color:#CBD5E1;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.18);border-radius:999px;padding:5px 12px;}
-  .project-link{margin-top:auto;padding-top:14px;font-size:14px;font-weight:600;color:var(--secondary);display:inline-flex;align-items:center;gap:6px;}
-  .project-card:hover .project-link{text-decoration:underline;text-underline-offset:3px;}
+  .hero-mark svg{position:absolute;inset:0;width:100%;height:100%;}
+  .hero-mark > span{
+    position:relative;
+    font-family:var(--font-title);font-weight:700;
+    font-size:clamp(110px, 34vw, 190px);
+    line-height:1;color:var(--text);letter-spacing:-0.03em;
+  }
+  @media (max-width:599px){
+    .hero-mark{max-width:none;aspect-ratio:16/9;}
+    .hero-mark > span{font-size:96px;}
+    .hero-actions .btn{flex:1 1 100%;}
+  }
+  @media (min-width:900px){
+    .hero{padding-top:96px;}
+    .hero-grid{grid-template-columns:1.25fr 1fr;gap:64px;}
+  }
 
-  /* SOBRE MI */
-  .about-grid{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:center;max-width:880px;margin:0 auto;}
-  .about-photo{
-    aspect-ratio:1/1;border-radius:24px;
-    background:linear-gradient(145deg, var(--surface), var(--support));
-    border:1px solid rgba(148,163,184,0.15);
-    display:flex;align-items:center;justify-content:center;
-    font-size:72px;font-weight:700;color:rgba(248,250,252,0.85);
+  /* HISTORIA */
+  .story-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:40px 24px;
+    display:grid;gap:28px;align-items:center;
   }
-  .about-text .section-tag,.about-text .section-title{text-align:left;margin-left:0;}
-  .about-text p{color:var(--text-sub);font-size:16px;line-height:1.8;margin-bottom:16px;}
-  .about-text p:last-child{margin-bottom:0;}
+  .story-card h2{max-width:20ch;}
+  .story-card p{margin-top:16px;font-size:19px;max-width:30em;}
+  .story-card p strong{color:var(--text);font-weight:600;}
+  .story-lines{width:100%;max-width:220px;height:auto;justify-self:center;}
+  @media (min-width:768px){
+    .story-card{grid-template-columns:1fr 220px;padding:56px;gap:48px;}
+  }
 
-  /* POR QUÉ YO */
-  .why{
-    background:linear-gradient(180deg, transparent, rgba(30,41,59,0.4), transparent);
+  /* SERVICIOS */
+  .services-grid{display:grid;gap:16px;}
+  @media (min-width:640px){ .services-grid{grid-template-columns:repeat(2,1fr);gap:20px;} }
+  @media (min-width:1100px){ .services-grid{grid-template-columns:repeat(4,1fr);} }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:28px 24px;
   }
-  .why-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:36px;
-  }
-  .why-item{text-align:center;padding:0 12px;}
-  .why-num{
-    width:56px;height:56px;
-    border-radius:50%;
-    border:1px solid var(--primary);
+  .icon{
+    width:52px;height:52px;border-radius:16px;
+    background:var(--chip);
     display:flex;align-items:center;justify-content:center;
-    margin:0 auto 20px;
-    font-weight:700;
-    color:var(--secondary);
+    color:var(--accent);
+    margin-bottom:22px;
   }
-  .why-item h3{font-size:19px;font-weight:600;margin-bottom:10px;}
-  .why-item p{font-size:14px;color:var(--text-sub);line-height:1.6;}
+  .icon svg{width:26px;height:26px;}
+  .card h3{margin-bottom:10px;}
+  .card p{font-size:16px;}
 
   /* PROCESO */
-  .process-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:36px;
+  .steps{display:grid;gap:16px;}
+  @media (min-width:640px){ .steps{grid-template-columns:repeat(2,1fr);gap:20px;} }
+  @media (min-width:1100px){ .steps{grid-template-columns:repeat(4,1fr);} }
+  .step{position:relative;padding:28px 0 0;border-top:1px solid var(--border);}
+  .step-num{
+    display:block;
+    font-size:13px;font-weight:600;letter-spacing:.14em;
+    color:var(--pink);
+    margin-bottom:14px;
   }
-  .process-item{text-align:center;padding:0 12px;}
-  .process-num{
-    width:56px;height:56px;
-    border-radius:50%;
-    background:var(--primary-btn);
-    color:#fff;
-    display:flex;align-items:center;justify-content:center;
-    margin:0 auto 20px;
-    font-weight:700;
-    font-size:18px;
-    box-shadow:0 8px 20px rgba(37,99,235,0.35);
-  }
-  .process-item h3{font-size:18px;font-weight:600;margin-bottom:10px;}
-  .process-item p{font-size:14px;color:var(--text-sub);line-height:1.6;}
+  .step h3{margin-bottom:10px;}
+  .step p{font-size:16px;max-width:26em;}
 
-  /* CONTACT */
-  .contact-box{
-    background:var(--surface);
-    border:1px solid rgba(148,163,184,0.12);
-    border-radius:24px;
-    padding:56px 48px;
-    text-align:center;
-    position:relative;
+  /* TRABAJOS */
+  .work-grid{display:grid;gap:20px;}
+  @media (min-width:760px){ .work-grid{grid-template-columns:repeat(2,1fr);gap:24px;} }
+  .work{
+    display:flex;flex-direction:column;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    text-decoration:none;
+    color:inherit;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .work:hover{border-color:var(--accent);transform:translateY(-2px);}
+  .work:focus-visible{border-radius:var(--radius);}
+  .work-shot{aspect-ratio:16/10;background:var(--chip);border-bottom:1px solid var(--border);overflow:hidden;}
+  .work-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;}
+  .work-body{padding:24px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .work-type{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+  .tags li{font-size:14px;line-height:1.3;color:var(--text-body);background:var(--chip);border-radius:var(--pill);padding:7px 14px;}
+  .work-link{margin-top:auto;padding-top:16px;font-size:15px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:6px;}
+  .work-link svg{width:16px;height:16px;}
+
+  /* SOBRE MÍ */
+  .about{display:grid;gap:40px;align-items:center;}
+  .about-art{
+    width:100%;max-width:360px;aspect-ratio:1/1;
+    border-radius:var(--radius);
+    background:var(--card);
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
     overflow:hidden;
   }
-  .contact-box::before{
-    content:'';
-    position:absolute;top:-40%;left:50%;
-    transform:translateX(-50%);
-    width:500px;height:300px;
-    background:radial-gradient(circle, rgba(59,130,246,0.18), transparent 70%);
-    pointer-events:none;
+  .about-art svg{width:72%;height:auto;}
+  .about-text p + p{margin-top:16px;}
+  .about-text h2{margin-bottom:20px;}
+  @media (max-width:599px){ .about-art{max-width:200px;} }
+  @media (min-width:860px){ .about{grid-template-columns:360px 1fr;gap:72px;} }
+
+  /* CONTACTO */
+  .contact{display:grid;gap:40px;align-items:start;}
+  .contact-intro p{margin-top:16px;max-width:28em;}
+  @media (min-width:960px){ .contact{grid-template-columns:1fr 1.25fr;gap:72px;} }
+  .form{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 20px;}
+  @media (min-width:640px){ .form{padding:40px;} .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;} }
+  .form-legend{font-size:14px;color:var(--text-soft);margin-bottom:22px;}
+  .req{color:var(--pink);}
+  .opt{font-weight:400;color:var(--text-soft);}
+  .field{margin-bottom:20px;}
+  .field label{display:block;font-size:14px;font-weight:600;color:var(--text);margin-bottom:8px;}
+  .field input,.field select,.field textarea{
+    width:100%;min-height:48px;
+    background:var(--chip);
+    border:1px solid var(--field-border);
+    border-radius:14px;
+    padding:12px 16px;
+    color:var(--text);
+    font-family:inherit;
+    font-size:16px; /* evita el zoom automático en iOS */
+    line-height:1.4;
+    transition:border-color .2s ease, box-shadow .2s ease;
   }
-  .contact-box h2{font-size:clamp(26px,4vw,38px);font-weight:700;margin-bottom:14px;position:relative;}
-  .contact-box p{color:var(--text-sub);max-width:480px;margin:0 auto 30px;position:relative;}
-  .contact-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;}
+  .field textarea{resize:vertical;min-height:140px;}
+  .field input::placeholder,.field textarea::placeholder{color:var(--text-soft);opacity:1;}
+  .field select{
+    appearance:none;-webkit-appearance:none;cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A9A6BF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 16px center;padding-right:42px;
+  }
+  .field select option{background:var(--card);color:var(--text);}
+  .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{
+    outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,131,232,.45);
+  }
+  .field [aria-invalid="true"]{border-color:var(--error);}
+  .field-error{margin-top:6px;font-size:14px;color:var(--error);}
+  .field-error:empty{display:none;}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+  .form .btn{width:100%;}
+  .form-status{margin-top:16px;font-size:15px;text-align:center;}
+  .form-status:empty{display:none;}
+  .form-status.success{color:var(--success);}
+  .form-status.error{color:var(--error);}
 
   /* FOOTER */
-  footer{
-    border-top:1px solid rgba(148,163,184,0.1);
-    padding:36px 0;
-  }
-  .footer-inner{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:16px;
-  }
-  .footer-logo svg{width:24px;height:24px;display:block;}
-  footer p{color:var(--text-sub);font-size:13px;}
-  .footer-links{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:var(--text-sub);}
-  .footer-links a:hover{color:var(--text);}
+  .site-footer{margin-top:var(--section);border-top:1px solid var(--border);padding:36px 0;}
+  .footer-inner{display:flex;flex-direction:column;gap:8px;}
+  .site-footer p{font-size:14px;color:var(--text-soft);}
+  @media (min-width:768px){ .footer-inner{flex-direction:row;align-items:center;justify-content:space-between;} }
 
-  @media(max-width:900px){
-    .services-grid{grid-template-columns:repeat(2,1fr);}
-    .portfolio-grid{grid-template-columns:repeat(2,1fr);}
-    .why-grid{grid-template-columns:1fr;gap:36px;}
-    .process-grid{grid-template-columns:repeat(2,1fr);gap:36px;}
-    .about-grid{grid-template-columns:1fr;gap:28px;text-align:center;}
-    .about-photo{width:200px;margin:0 auto;}
-    .about-text .section-tag,.about-text .section-title{text-align:center;margin-left:auto;}
-  }
-  @media(max-width:640px){
-    section{padding:52px 0;}
-    .container{padding:0 20px;}
-    nav{padding:12px 20px;}
-    .nav-cta{display:none;}
-    .menu-toggle{display:flex;}
-    .nav-links{
-      display:flex;
-      position:absolute;
-      top:100%;left:0;right:0;
-      flex-direction:column;
-      align-items:stretch;
-      gap:2px;
-      background:rgba(15,23,42,0.98);
-      backdrop-filter:blur(12px);
-      padding:8px 20px 20px;
-      border-bottom:1px solid rgba(148,163,184,0.12);
-      opacity:0;
-      visibility:hidden;
-      transform:translateY(-12px);
-      transition:opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
-    }
-    .nav-links.open{
-      opacity:1;
-      visibility:visible;
-      transform:translateY(0);
-      transition:opacity .25s ease, transform .25s ease;
-    }
-    .nav-links li{border-bottom:1px solid rgba(148,163,184,0.08);}
-    .nav-links li:last-child{border-bottom:none;}
-    .nav-links a{display:block;padding:14px 4px;font-size:15px;}
-    .nav-links-cta{display:block;margin-top:8px;}
-    .nav-links-cta a{display:flex;justify-content:center;padding:14px 4px;}
-    .hero{padding:112px 0 52px;}
-    .hero p{font-size:16px;margin-bottom:28px;}
-    .hero-buttons{width:100%;gap:12px;flex-direction:column;}
-    .hero-buttons .btn{width:100%;justify-content:center;}
-    .services-grid{grid-template-columns:1fr;gap:16px;}
-    .portfolio-grid{grid-template-columns:1fr;gap:16px;}
-    .process-grid{grid-template-columns:1fr;gap:28px;}
-    .contact-box{padding:40px 22px;}
-    .section-sub{margin:0 auto 32px;}
-    .footer-inner{flex-direction:column;align-items:flex-start;}
-  }
-  @media(prefers-reduced-motion:reduce){
+  /* Animación suave: el contenido siempre es visible; solo se anima al entrar en pantalla */
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .reveal.in{animation:rise .6s ease both;}
+
+  @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     *,*::before,*::after{animation:none !important;transition:none !important;}
-    .js .reveal{transform:none;}
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<header>
-  <nav aria-label="Principal">
-    <a href="index.html" class="logo" aria-label="Vertex, inicio">
-      <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M50 50 L15 5 L50 20 L85 5 Z" fill="#3B82F6"/>
-        <path d="M50 50 L50 20 L85 5 Z" fill="#60A5FA"/>
-      </svg>
-      VERTEX
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line class="bar bar1" x1="3" y1="6" x2="21" y2="6"/>
-        <line class="bar bar2" x1="3" y1="12" x2="21" y2="12"/>
-        <line class="bar bar3" x1="3" y1="18" x2="21" y2="18"/>
+<header class="site-header">
+  <nav class="container nav" aria-label="Principal">
+    <a href="#inicio" class="logo" aria-label="Vertex, inicio">Vertex<span class="dot">.</span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line class="bar bar1" x1="4" y1="6" x2="20" y2="6"/>
+        <line class="bar bar2" x1="4" y1="12" x2="20" y2="12"/>
+        <line class="bar bar3" x1="4" y1="18" x2="20" y2="18"/>
       </svg>
     </button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#portfolio">Trabajos</a></li>
-      <li><a href="#sobre-mi">Sobre mí</a></li>
-      <li><a href="#por-que-yo">Por qué yo</a></li>
-      <li><a href="contacto.html">Contacto</a></li>
-      <li class="nav-links-cta"><a href="contacto.html" class="nav-cta">Empezar proyecto</a></li>
-    </ul>
-    <a href="contacto.html" class="nav-cta">Empezar proyecto</a>
+    <div class="nav-menu" id="navMenu">
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#trabajos">Trabajos</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+      </ul>
+      <a href="#contacto" class="btn btn-primary">Empezar proyecto</a>
+    </div>
   </nav>
 </header>
 
-<main>
-<section class="hero">
-  <div class="hero-inner">
-    <span class="hero-eyebrow">Diseño web en Corrientes</span>
-    <h1>Webs simples, lindas y <span>que funcionan</span> para tu negocio</h1>
-    <p>Diseño sitios a medida pensados para que tus clientes te escriban, compren o pidan turno.</p>
-    <div class="hero-buttons">
-      <a href="contacto.html" class="btn btn-primary">
-        Empezar proyecto
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
-      <a href="#portfolio" class="btn btn-secondary">
-        Ver trabajos
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
+<main id="contenido">
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <span class="label">Diseño web · Corrientes</span>
+      <h1>Webs que conectan tu negocio con tus clientes.</h1>
+      <p class="hero-sub">Diseño sitios claros, lindos y que funcionan: para que te escriban, te pidan turno o te compren.</p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn btn-primary">
+          Empezar proyecto
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#trabajos" class="btn btn-ghost">Ver trabajos</a>
+      </div>
+    </div>
+    <div class="hero-mark" aria-hidden="true">
+      <svg viewBox="0 0 400 400" preserveAspectRatio="xMaxYMax slice" fill="none">
+        <path d="M-20 70 L320 320" stroke="#2E2A42" stroke-width="1.5"/>
+        <path d="M420 60 L320 320" stroke="#2E2A42" stroke-width="1.5"/>
+        <circle cx="320" cy="320" r="6" fill="#ED93B1"/>
+      </svg>
+      <span>Vx<span class="dot">.</span></span>
     </div>
   </div>
 </section>
 
-<section id="servicios" class="services">
+<!-- LA HISTORIA -->
+<section aria-labelledby="historia-titulo">
   <div class="container">
-    <span class="section-tag reveal">Servicios</span>
-    <h2 class="section-title reveal">Lo que puedo hacer por tu negocio</h2>
-    <p class="section-sub reveal">Desde el diseño hasta los ajustes después de publicar.</p>
+    <div class="story-card reveal">
+      <div>
+        <span class="label">La historia</span>
+        <h2 id="historia-titulo">Un vértice es el punto donde dos líneas se encuentran.</h2>
+        <p><strong>Vertex es eso:</strong> el punto donde tu negocio y tus clientes se encuentran.</p>
+      </div>
+      <svg class="story-lines" viewBox="0 0 220 180" fill="none" aria-hidden="true">
+        <path d="M14 14 L110 160" stroke="#8B83E8" stroke-width="2" stroke-linecap="round"/>
+        <path d="M206 14 L110 160" stroke="#8B83E8" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="110" cy="160" r="9" fill="#ED93B1"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" aria-labelledby="servicios-titulo">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="label">Servicios</span>
+      <h2 id="servicios-titulo">Lo que hago por tu negocio</h2>
+    </div>
     <div class="services-grid">
-      <div class="service-card reveal">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
         </div>
         <h3>Diseño web</h3>
-        <p>Diseño tu sitio a medida, pensado para reflejar tu marca y generar confianza.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <p>Diseño tu sitio a medida, con tu marca, para que quien entre entienda rápido qué hacés y cómo contactarte.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.1 11.1a2 2 0 0 1-2 1.9H8.1a2 2 0 0 1-2-1.9L5 8z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg>
         </div>
-        <h3>Desarrollo</h3>
-        <p>Armo sitios rápidos y adaptados a celulares, para que se vean bien en cualquier pantalla.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <h3>Tiendas online</h3>
+        <p>Tu catálogo con carrito, pedidos que te llegan por WhatsApp y un panel para que cargues tus productos.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 15l2.2 2 4.8-4.5"/></svg>
         </div>
-        <h3>E-commerce</h3>
-        <p>Tienda online con carrito, pedidos por WhatsApp y un panel para que cargues tus productos.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        <h3>Turnos y consultas por WhatsApp</h3>
+        <p>Botones y formularios para que te pidan turno o te hagan consultas directo por WhatsApp.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
         </div>
-        <h3>Mantenimiento</h3>
-        <p>Después de publicar, te ayudo con ajustes y cambios cuando los necesites.</p>
-      </div>
+        <h3>Ajustes y cambios</h3>
+        <p>Si ya tenés una web, la reviso y la mejoro. También cambio textos, fotos y secciones cuando lo necesitás.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="portfolio">
+<!-- CÓMO TRABAJO -->
+<section id="como-trabajo" aria-labelledby="proceso-titulo">
   <div class="container">
-    <span class="section-tag reveal">Portfolio</span>
-    <h2 class="section-title reveal">Algunos de mis trabajos</h2>
-    <p class="section-sub reveal">Sitios que diseñé y desarrollé, cada uno pensado para lo que necesitaba ese proyecto.</p>
-    <!-- TODO VERTEX: revisar las etiquetas de cada proyecto (las armé a partir de lo que tiene cada sitio). -->
-    <div class="portfolio-grid">
-      <!-- TODO VERTEX: FirVet se reemplaza por una veterinaria inventada. Cuando esté, actualizar nombre, captura (FirVet.png), link y etiquetas. -->
-      <a href="https://bogadosofia.github.io/FirVet/" target="_blank" rel="noopener" class="project-card reveal">
-        <div class="project-shot"><img src="FirVet.png" alt="Captura de la página de inicio de FirVet" width="1387" height="663" loading="lazy" decoding="async"></div>
-        <div class="project-body">
-          <span class="project-type">Sitio para veterinaria</span>
-          <h3 class="project-name">FirVet</h3>
-          <ul class="project-tags" aria-label="Qué incluye">
-            <li>Turnos por WhatsApp</li>
-            <li>Tienda con carrito</li>
-            <li>Panel de administración</li>
+    <div class="section-head reveal">
+      <span class="label">Cómo trabajo</span>
+      <h2 id="proceso-titulo">Cuatro pasos, sin vueltas</h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step-num" aria-hidden="true">01</span>
+        <h3>Charlamos</h3>
+        <p>Me contás de tu negocio, qué querés lograr y a quién le querés hablar.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num" aria-hidden="true">02</span>
+        <h3>Te muestro una idea</h3>
+        <p>Te muestro una propuesta de diseño para que la veas antes de construir nada.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num" aria-hidden="true">03</span>
+        <h3>La construimos</h3>
+        <p>Armo la web, te muestro los avances y sumo tus comentarios en cada etapa.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num" aria-hidden="true">04</span>
+        <h3>La publicamos</h3>
+        <p>La publico, la revisamos juntos y queda lista para compartir con tus clientes.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- TRABAJOS -->
+<section id="trabajos" aria-labelledby="trabajos-titulo">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="label">Trabajos</span>
+      <h2 id="trabajos-titulo">Algunos proyectos</h2>
+      <p>Sitios que diseñé y construí. Tocá cualquiera para verlo publicado.</p>
+    </div>
+    <!-- TODO VERTEX: revisar el tipo de proyecto y las etiquetas de cada tarjeta (las armé mirando cada sitio). -->
+    <div class="work-grid">
+      <a class="work reveal" href="https://bogadosofia.github.io/Celina-Segundo/" target="_blank" rel="noopener">
+        <div class="work-shot"><img src="img/celi-segundo.webp" alt="Página de inicio del sitio de Celi Segundo" width="1200" height="750" loading="lazy" decoding="async"></div>
+        <div class="work-body">
+          <span class="work-type">Página de venta · mentoría</span>
+          <h3>Celi Segundo</h3>
+          <ul class="tags" aria-label="Qué incluye">
+            <li>Programa por plataforma</li>
+            <li>Precios y cronograma</li>
+            <li>Consultas por WhatsApp</li>
           </ul>
-          <span class="project-link">Ver sitio <span aria-hidden="true">→</span><span class="sr-only"> (se abre en otra pestaña)</span></span>
+          <span class="work-link">Ver sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
         </div>
       </a>
-      <a href="https://bogadosofia.github.io/la-torre-oscura/" target="_blank" rel="noopener" class="project-card reveal">
-        <div class="project-shot"><img src="LaTorre.png" alt="Captura de la página de inicio de La Torre Oscura" width="1267" height="787" loading="lazy" decoding="async"></div>
-        <div class="project-body">
-          <span class="project-type">Sitio para club de ajedrez escolar</span>
-          <h3 class="project-name">La Torre Oscura</h3>
-          <ul class="project-tags" aria-label="Qué incluye">
+      <a class="work reveal" href="https://bogadosofia.github.io/la-torre-oscura/" target="_blank" rel="noopener">
+        <div class="work-shot"><img src="img/la-torre-oscura.webp" alt="Página de inicio del sitio de La Torre Oscura" width="1200" height="750" loading="lazy" decoding="async"></div>
+        <div class="work-body">
+          <span class="work-type">Sitio · club de ajedrez escolar</span>
+          <h3>La Torre Oscura</h3>
+          <ul class="tags" aria-label="Qué incluye">
             <li>Formulario de inscripción</li>
             <li>Horarios y reglamento</li>
-            <li>Versión celular</li>
           </ul>
-          <span class="project-link">Ver sitio <span aria-hidden="true">→</span><span class="sr-only"> (se abre en otra pestaña)</span></span>
+          <span class="work-link">Ver sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
         </div>
       </a>
-      <a href="https://bogadosofia.github.io/Encinas/" target="_blank" rel="noopener" class="project-card reveal">
-        <div class="project-shot"><img src="Encinas.png" alt="Captura de la página de inicio de Encinas" width="1823" height="788" loading="lazy" decoding="async"></div>
-        <div class="project-body">
-          <span class="project-type">Sitio para estudio de diseño gráfico</span>
-          <h3 class="project-name">Encinas</h3>
-          <ul class="project-tags" aria-label="Qué incluye">
-            <li>Portfolio de trabajos</li>
+      <a class="work reveal" href="https://bogadosofia.github.io/Encinas/" target="_blank" rel="noopener">
+        <div class="work-shot"><img src="img/encinas.webp" alt="Página de inicio del sitio de Encinas" width="1200" height="750" loading="lazy" decoding="async"></div>
+        <div class="work-body">
+          <span class="work-type">Sitio · estudio de diseño gráfico</span>
+          <h3>Encinas</h3>
+          <ul class="tags" aria-label="Qué incluye">
+            <li>Muestra de trabajos</li>
             <li>Servicios y proceso</li>
-            <li>Versión celular</li>
           </ul>
-          <span class="project-link">Ver sitio <span aria-hidden="true">→</span><span class="sr-only"> (se abre en otra pestaña)</span></span>
+          <span class="work-link">Ver sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
+        </div>
+      </a>
+      <!-- FirVet es una demo propia, no una clienta: se muestra como concepto. -->
+      <a class="work reveal" href="https://bogadosofia.github.io/FirVet/" target="_blank" rel="noopener">
+        <div class="work-shot"><img src="img/veterinaria.webp" alt="Página de inicio del concepto de sitio para una veterinaria" width="1200" height="750" loading="lazy" decoding="async"></div>
+        <div class="work-body">
+          <span class="work-type">Concepto · veterinaria</span>
+          <h3>Sitio para una veterinaria</h3>
+          <ul class="tags" aria-label="Qué incluye">
+            <li>Turnos por WhatsApp</li>
+            <li>Tienda con carrito</li>
+            <li>Panel de productos</li>
+          </ul>
+          <span class="work-link">Ver concepto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
         </div>
       </a>
     </div>
   </div>
 </section>
 
-<section id="sobre-mi">
-  <div class="container">
-    <div class="about-grid">
-      <!-- TODO VERTEX: poner una foto o ilustración tuya (por ejemplo img/sofia.webp, cuadrada). Reemplazar este bloque por:
-           <img class="about-photo" src="img/sofia.webp" alt="Sofía, diseñadora web de Vertex" width="560" height="560"> -->
-      <div class="about-photo reveal" aria-hidden="true">S</div>
-      <div class="about-text reveal">
-        <span class="section-tag">Sobre mí</span>
-        <h2 class="section-title">Hola, soy Sofía</h2>
-        <!-- TODO VERTEX: completar con tus palabras por qué empezaste y cómo trabajás (corto y cálido). Este texto es la base que ya tenías. -->
-        <p>Empecé Vertex para ayudar a negocios a tener una presencia profesional en internet.</p>
-        <p>Me especializo en crear sitios web modernos, rápidos y adaptados a celulares. Creo que una buena página no solo tiene que verse bien: también tiene que ayudar a que tu negocio consiga más clientes.</p>
-        <p>Trabajo con vos de cerca: te muestro los avances y sumo tus comentarios en cada etapa.</p>
-      </div>
+<!-- SOBRE MÍ -->
+<section id="sobre-mi" aria-labelledby="sobre-titulo">
+  <div class="container about">
+    <!-- TODO VERTEX: reemplazar este bloque por tu ilustración o avatar (sin foto), por ejemplo:
+         <img class="about-art" src="img/avatar.webp" alt="Ilustración de Sofi" width="720" height="720"> -->
+    <div class="about-art reveal" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="84" stroke="#2E2A42" stroke-width="1.5"/>
+        <path d="M48 62 L100 146 L152 62" stroke="#8B83E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="100" cy="146" r="7" fill="#ED93B1"/>
+      </svg>
+    </div>
+    <div class="about-text reveal">
+      <span class="label">Sobre mí</span>
+      <h2 id="sobre-titulo">Hola, soy Sofi</h2>
+      <!-- TODO VERTEX: revisar este texto (es el que ya tenías, pasado a la voz nueva) y sumar con tus palabras por qué empezaste. -->
+      <p>Empecé Vertex para ayudar a negocios como el tuyo a tener una presencia profesional en internet.</p>
+      <p>Diseño sitios modernos, rápidos y que se ven bien en el celular. Para mí, una buena web no solo tiene que verse linda: también tiene que ayudarte a conseguir clientes.</p>
+      <p>Trabajo con vos de cerca: te muestro los avances y sumo tus comentarios en cada etapa.</p>
     </div>
   </div>
 </section>
 
-<section id="por-que-yo" class="why">
-  <div class="container">
-    <span class="section-tag reveal">Por qué yo</span>
-    <h2 class="section-title reveal">Una web hecha con tiempo y atención</h2>
-    <p class="section-sub reveal">Así es trabajar conmigo.</p>
-    <!-- TODO VERTEX: revisar que estos tres puntos te representen. -->
-    <div class="why-grid">
-      <div class="why-item reveal">
-        <div class="why-num" aria-hidden="true">01</div>
-        <h3>Trato directo</h3>
-        <p>Hablás directamente conmigo, desde la primera charla hasta que tu web está online.</p>
-      </div>
-      <div class="why-item reveal">
-        <div class="why-num" aria-hidden="true">02</div>
-        <h3>Diseño a medida</h3>
-        <p>Cada web la diseño para tu negocio, con una identidad visual que genera confianza.</p>
-      </div>
-      <div class="why-item reveal">
-        <div class="why-num" aria-hidden="true">03</div>
-        <h3>Ajustes cuando los necesites</h3>
-        <p>Después de publicar, te ayudo con cambios y mejoras cuando los necesites.</p>
-      </div>
+<!-- CONTACTO -->
+<section id="contacto" aria-labelledby="contacto-titulo">
+  <div class="container contact">
+    <div class="contact-intro reveal">
+      <span class="label">Contacto</span>
+      <h2 id="contacto-titulo">Contame qué necesitás</h2>
+      <p>Completá el formulario con lo que tengas en mente. Te respondo lo antes posible.</p>
     </div>
+    <!-- TODO VERTEX: si algún día tenés un email de Vertex (no el personal), se puede sumar acá como alternativa. -->
+    <form class="form reveal" action="https://formspree.io/f/mvzeqlwj" method="POST" id="contactForm" novalidate aria-describedby="formLegend">
+      <p class="form-legend" id="formLegend">Los campos con <span class="req" aria-hidden="true">*</span> son obligatorios.</p>
+      <input type="hidden" name="_subject" value="Nueva consulta desde la web de Vertex">
+      <div class="hp" aria-hidden="true"><label for="gotcha">No completar</label><input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Nombre <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="name" name="nombre" autocomplete="name" required minlength="2" aria-describedby="name-error">
+          <p class="field-error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+          <p class="field-error" id="email-error"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="need">¿Qué necesitás? <span class="opt">(opcional)</span></label>
+        <select id="need" name="necesidad">
+          <option value="">Elegí una opción</option>
+          <option>Una web nueva</option>
+          <option>Mejorar mi web</option>
+          <option>Una tienda online</option>
+          <option>Otra cosa</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Mensaje <span class="opt">(opcional)</span></label>
+        <textarea id="message" name="mensaje" autocomplete="off" placeholder="Contame de tu negocio y qué te gustaría lograr"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" id="submitBtn">Enviar mensaje</button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
-<section id="proceso">
-  <div class="container">
-    <span class="section-tag reveal">Proceso</span>
-    <h2 class="section-title reveal">Así trabajo, paso a paso</h2>
-    <p class="section-sub reveal">Un proceso simple y transparente, para que sepas en todo momento en qué etapa está tu web.</p>
-    <div class="process-grid">
-      <div class="process-item reveal">
-        <div class="process-num" aria-hidden="true">1</div>
-        <h3>Charlamos sobre tu negocio</h3>
-        <p>Me contás tu idea, tus objetivos y a quién querés llegar, para entender qué necesitás.</p>
-      </div>
-      <div class="process-item reveal">
-        <div class="process-num" aria-hidden="true">2</div>
-        <h3>Te paso un presupuesto a medida</h3>
-        <p>Te propongo un plan y un precio claro, ajustado a tu negocio, sin sorpresas.</p>
-      </div>
-      <div class="process-item reveal">
-        <div class="process-num" aria-hidden="true">3</div>
-        <h3>Diseño y desarrollo tu sitio</h3>
-        <p>Lo armo paso a paso, mostrándote avances y sumando tus comentarios en cada etapa.</p>
-      </div>
-      <div class="process-item reveal">
-        <div class="process-num" aria-hidden="true">4</div>
-        <h3>Publico tu web</h3>
-        <p>La pongo online y después te ayudo con ajustes y cambios cuando los necesites.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contacto">
-  <div class="container">
-    <div class="contact-box reveal">
-      <h2>¿Tenés un proyecto en mente?</h2>
-      <p>Contame qué necesitás. Te respondo lo antes posible.</p>
-      <div class="contact-actions">
-        <a href="contacto.html" class="btn btn-primary">
-          Escribime
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="container footer-inner">
-    <a href="index.html" class="footer-logo" aria-label="Vertex, inicio">
-      <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M50 50 L15 5 L50 20 L85 5 Z" fill="#3B82F6"/>
-        <path d="M50 50 L50 20 L85 5 Z" fill="#60A5FA"/>
-      </svg>
-    </a>
-    <p>&copy; 2026 Vertex · Hecho por Sofía</p>
-    <div class="footer-links">
-      <a href="#servicios">Servicios</a>
-      <a href="#portfolio">Trabajos</a>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#por-que-yo">Por qué yo</a>
-      <a href="contacto.html">Contacto</a>
-    </div>
+    <a href="#inicio" class="logo" aria-label="Vertex, volver al inicio">Vertex<span class="dot">.</span></a>
+    <p>Vertex · Diseño web en Corrientes</p>
+    <p>&copy; 2026</p>
   </div>
 </footer>
 
 <script>
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(el => observer.observe(el));
-  } else {
-    reveals.forEach(el => el.classList.add('visible'));
-  }
-
+  /* Menú mobile */
   const menuToggle = document.getElementById('menuToggle');
-  const navLinks = document.getElementById('navLinks');
+  const navMenu = document.getElementById('navMenu');
+  function setMenu(open){
+    navMenu.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  }
+  menuToggle.addEventListener('click', () => setMenu(!navMenu.classList.contains('open')));
+  navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navMenu.classList.contains('open')) { setMenu(false); menuToggle.focus(); }
+  });
+  document.addEventListener('click', e => {
+    if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
+  });
 
-  function closeMenu(){
-    navLinks.classList.remove('open');
-    menuToggle.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Abrir menú');
+  /* Animación al entrar en pantalla: el contenido ya es visible; solo se suma un movimiento suave. */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px 80px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (el.getBoundingClientRect().top > innerHeight) io.observe(el); // lo que ya se ve al cargar no se anima
+    });
   }
 
-  menuToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isOpen = navLinks.classList.toggle('open');
-    menuToggle.classList.toggle('open', isOpen);
-    menuToggle.setAttribute('aria-expanded', isOpen);
-    menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+  /* Formulario (Formspree) */
+  const form = document.getElementById('contactForm');
+  const statusEl = document.getElementById('formStatus');
+  const submitBtn = document.getElementById('submitBtn');
+  const MESSAGES = {
+    name:  { valueMissing: 'Escribí tu nombre.', tooShort: 'El nombre es muy corto.' },
+    email: { valueMissing: 'Escribí tu email para que pueda responderte.', typeMismatch: 'Revisá el email (por ejemplo: nombre@correo.com).' },
+  };
+  const required = ['name', 'email'].map(id => document.getElementById(id));
+  function validate(input){
+    let msg = '';
+    if (!input.validity.valid) {
+      const key = Object.keys(MESSAGES[input.id]).find(k => input.validity[k]);
+      msg = key ? MESSAGES[input.id][key] : 'Revisá este campo.';
+    }
+    document.getElementById(input.id + '-error').textContent = msg;
+    if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    return !msg;
+  }
+  required.forEach(input => {
+    input.addEventListener('blur', () => { if (input.value || input.hasAttribute('aria-invalid')) validate(input); });
+    input.addEventListener('input', () => { if (input.hasAttribute('aria-invalid')) validate(input); });
   });
-
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
-
-  document.addEventListener('click', (e) => {
-    if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
-      closeMenu();
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const invalid = required.filter(input => !validate(input));
+    if (invalid.length) {
+      statusEl.className = 'form-status error';
+      statusEl.textContent = invalid.length === 1 ? 'Revisá el campo marcado.' : 'Revisá los campos marcados.';
+      invalid[0].focus();
+      return;
+    }
+    statusEl.className = 'form-status';
+    statusEl.textContent = 'Enviando…';
+    submitBtn.disabled = true;
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+      if (res.ok) {
+        form.reset();
+        statusEl.className = 'form-status success';
+        statusEl.textContent = '¡Listo! Tu mensaje me llegó. Te respondo lo antes posible.';
+      } else {
+        statusEl.className = 'form-status error';
+        statusEl.textContent = 'No se pudo enviar el mensaje. Probá de nuevo en unos minutos.';
+      }
+    } catch (err) {
+      statusEl.className = 'form-status error';
+      statusEl.textContent = 'No se pudo enviar el mensaje. Revisá tu conexión y probá de nuevo.';
+    } finally {
+      submitBtn.disabled = false;
     }
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navLinks.classList.contains('open')) { closeMenu(); menuToggle.focus(); } });
 </script>
-
 </body>
 </html>
