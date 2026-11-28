@@ -378,6 +378,38 @@
     html{scroll-behavior:auto;}
     *,*::before,*::after{animation:none !important;transition:none !important;}
   }
+
+  /* HERO — nueva dirección visual Vertex */
+  .hero{padding:0;min-height:calc(100svh - 73px);display:flex;flex-direction:column;justify-content:center;}
+  .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:0;min-height:min(760px,calc(100svh - 73px));padding-top:36px;padding-bottom:24px;}
+  .hero .glow-a{width:760px;height:760px;right:-260px;top:50%;transform:translateY(-50%);--o:.16;}
+  .hero .glow-b{width:520px;height:520px;left:-360px;bottom:-280px;--o:.10;}
+  .hero-eyebrow{font-size:11px;letter-spacing:.34em;color:var(--pink);margin-bottom:30px;}
+  .hero-title{font-family:var(--font);font-size:clamp(48px,6.1vw,82px);font-weight:500;line-height:1.04;letter-spacing:-.065em;max-width:11ch;}
+  .hero-title .pink{font-weight:500;}
+  .hero-lead{max-width:31em;margin-top:28px;font-size:17px;line-height:1.8;color:var(--text-2);}
+  .hero-actions{margin-top:34px;}
+  .hero-art{height:100%;min-height:540px;margin:0 -30px 0 0;filter:drop-shadow(0 0 42px rgba(237,147,177,.08));}
+  .hero-art svg{overflow:visible;}
+  .hero-art .curve{stroke-width:1.35;}
+  .hero-art .spark{filter:drop-shadow(0 0 18px rgba(237,147,177,.55));}
+  .scroll-cue{padding:0 0 28px;}
+  @media(max-width:899px){
+    .hero{min-height:auto;padding-top:34px;}
+    .hero-grid{grid-template-columns:1fr;min-height:auto;padding-top:34px;}
+    .hero-title{font-size:clamp(48px,10vw,76px);max-width:12ch;}
+    .hero-art{min-height:320px;height:360px;margin:0 -16px;}
+    .hero .glow-a{right:-300px;top:40%;transform:none;}
+    .scroll-cue{padding:4px 0 26px;}
+  }
+  @media(max-width:599px){
+    .hero-eyebrow{margin-bottom:22px;}
+    .hero-title{font-size:clamp(43px,11.5vw,62px);}
+    .hero-lead{font-size:15px;margin-top:20px;}
+    .hero-art{height:290px;min-height:260px;margin-top:8px;}
+    .hero-actions .btn{flex:0 1 auto;}
+  }
+
 </style>
 </head>
 <body>
@@ -419,10 +451,9 @@
   <div class="glow glow-b" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div>
-      <p class="label hero-eyebrow">Diseño web · Corrientes</p>
-      <h1 class="hero-title" id="hero-titulo">Vertex<span class="dot">.</span></h1>
-      <p class="hero-sub">Diseño y desarrollo<br><strong>sitios web.</strong></p>
-      <p class="hero-lead">Webs claras, lindas y que funcionan. Para que tus clientes te encuentren.</p>
+      <p class="label hero-eyebrow">DESARROLLO WEB</p>
+      <h1 class="hero-title" id="hero-titulo">Diseñamos y<br>desarrollamos<br><span class="pink">sitios web.</span></h1>
+      <p class="hero-lead">Creamos sitios web pensados para presentar tu negocio con claridad y personalidad.</p>
       <div class="hero-actions">
         <a href="#contacto" class="btn btn-pink">Empezar proyecto
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
