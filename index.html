@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Syne:wght@700&display=swap" rel="stylesheet">
 <style>
   :root{
     /* Marca Vertex */
@@ -35,8 +35,8 @@
     --text-2:#B5B0C0;        /* texto secundario */
     --nav:#CFCBD8;
     --text-soft:#8E899E;     /* texto suave */
-    --pink:#EE6FAE;          /* acento único. TODO VERTEX: confirmar el rosa final (alternativa de marca: #ED93B1) */
-    --pink-hover:#F48DC0;
+    --pink:#ED93B1;          /* acento único de la marca */
+    --pink-hover:#F3ADC4;
     --on-pink:#07060A;       /* texto sobre botones rosas */
     --pink-soft:rgba(237,147,177,0.45); /* borde de hover */
     --field-bg:#1C1824;
@@ -44,7 +44,7 @@
     --error:#FFB4B4;
     --success:#A8EBC2;
 
-    --font-logo:'Poppins', system-ui, sans-serif;
+    --font-logo:'Syne', system-ui, sans-serif;
     --font:'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --hero-title:72px;
@@ -111,7 +111,7 @@
   .logo{
     font-family:var(--font-logo);font-weight:700;
     font-size:26px;line-height:1;color:var(--text);
-    text-decoration:none;letter-spacing:-0.035em;
+    text-decoration:none;letter-spacing:-0.01em;
     display:inline-flex;align-items:baseline;min-height:44px;padding-top:12px;
   }
   /* Punto redondo de "Vertex.": un círculo rosa apoyado en la línea base, no el carácter "." */
@@ -140,7 +140,7 @@
   .btn-outline:hover{border-color:var(--pink);color:var(--pink);}
   .btn-line{background:transparent;color:var(--text);border-color:var(--pink);}
   .btn-line svg{color:var(--pink);}
-  .btn-line:hover{background:rgba(238,111,174,.1);}
+  .btn-line:hover{background:rgba(237,147,177,.1);}
   .btn[disabled]{opacity:.7;cursor:wait;}
 
   /* HEADER: flota sobre el hero; al bajar toma fondo */
@@ -233,7 +233,7 @@
   .hero::before{ /* esquina inferior izquierda */
     left:0;bottom:0;width:70vw;height:60vw;max-height:100%;
     background:radial-gradient(38vw 34vw at 0 100%,
-      rgba(238,111,174,1) 0%, rgba(238,111,174,.55) 28%, rgba(238,111,174,.2) 58%, rgba(238,111,174,.06) 80%, rgba(238,111,174,0) 100%);
+      rgba(237,147,177,1) 0%, rgba(237,147,177,.55) 28%, rgba(237,147,177,.2) 58%, rgba(237,147,177,.06) 80%, rgba(237,147,177,0) 100%);
   }
   .hero::after{ /* franja del borde derecho, más intensa arriba */
     top:0;right:0;bottom:0;width:12vw;
@@ -243,6 +243,13 @@
   }
   .hero-art{position:absolute;inset:0;z-index:1;pointer-events:none;}
   .hero-art svg{position:absolute;inset:0;width:100%;height:100%;}
+  /* Mockup de compu y celular: junto a las curvas en pantallas anchas, debajo de los botones en el resto */
+  .mock-in-hero{display:none;}
+  .hero-mock{display:block;width:100%;max-width:560px;height:auto;margin-top:48px;}
+  @media (min-width:1100px) and (min-aspect-ratio:3/2){
+    .mock-in-hero{display:inline;}
+    .hero-mock{display:none;}
+  }
 
   .hero-content{position:relative;z-index:2;padding:120px 20px 56px;}
   .hero-eyebrow{
@@ -256,7 +263,7 @@
   }
   .hero-title{
     margin-top:22px;
-    font-family:var(--font-logo);font-weight:700;
+    font-family:var(--font);font-weight:700;
     font-size:72px;line-height:.9;letter-spacing:-0.035em;
     color:var(--text);
   }
@@ -277,7 +284,7 @@
 
   /* Mobile: curvas más chicas y tenues, arriba a la derecha, sin llegar a los botones */
   @media (max-width:959px){
-    .hero::before{width:100%;height:70%;background:radial-gradient(75vw 55vw at 0 100%, rgba(238,111,174,1) 0%, rgba(238,111,174,.5) 30%, rgba(238,111,174,.15) 62%, rgba(238,111,174,0) 100%);}
+    .hero::before{width:100%;height:70%;background:radial-gradient(75vw 55vw at 0 100%, rgba(237,147,177,1) 0%, rgba(237,147,177,.5) 30%, rgba(237,147,177,.15) 62%, rgba(237,147,177,0) 100%);}
     .hero-art svg{inset:auto;top:-20px;left:auto;right:-22vw;width:170vw;height:auto;aspect-ratio:1672/941;opacity:.55;}
   }
   @media (min-width:600px){
@@ -329,79 +336,111 @@
   }
   .card:hover{border-color:var(--pink-soft);}
 
-  /* HISTORIA */
-  .story{padding:40px 24px;overflow:hidden;display:grid;gap:24px;}
-  .story h2{max-width:18ch;position:relative;}
-  .story p{margin-top:18px;font-size:18px;max-width:30em;position:relative;}
-  .story p strong{color:var(--text);font-weight:500;}
-  .story-curve{position:absolute;right:0;bottom:0;width:70%;max-width:460px;height:auto;opacity:.9;}
-  @media (min-width:768px){ .story{padding:64px;min-height:340px;} .story h2,.story p{max-width:min(30em,62%);} }
-  @media (max-width:767px){ .story{padding-bottom:150px;} }
+  /* Encabezado de sección centrado */
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .section-head.center .label{justify-content:center;}
+  .section-head.center .label::before{
+    content:'';flex:0 1 120px;min-width:24px;height:1px;
+    background:linear-gradient(270deg, var(--pink), rgba(237,147,177,0));
+  }
+  .tick{width:20px;height:20px;flex:none;fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 
-  /* SERVICIOS */
-  .services .glow{width:460px;height:460px;left:-260px;top:120px;--o:.14;}
-  .services-grid{display:grid;gap:16px;position:relative;z-index:1;}
-  @media (min-width:640px){ .services-grid{grid-template-columns:repeat(2,1fr);gap:20px;} }
-  @media (min-width:1100px){ .services-grid{grid-template-columns:repeat(4,1fr);} }
-  .service{padding:32px 26px;}
+  /* BENEFICIOS */
+  .benefits .glow{width:460px;height:460px;left:-260px;top:120px;--o:.12;}
+  .benefits-grid{display:grid;gap:20px;position:relative;z-index:1;}
+  @media (min-width:860px){ .benefits-grid{grid-template-columns:repeat(3,1fr);gap:24px;} }
+  .benefit{padding:36px 30px 38px;}
   .icon{
-    width:52px;height:52px;border-radius:50%;
+    width:56px;height:56px;border-radius:50%;
     border:1px solid rgba(237,147,177,.35);
     display:flex;align-items:center;justify-content:center;
-    color:var(--pink);margin-bottom:24px;
+    color:var(--pink);margin-bottom:28px;
   }
-  .icon svg{width:24px;height:24px;}
-  .service h3{margin-bottom:10px;}
-  .service p{font-size:15px;}
+  .icon svg{width:26px;height:26px;}
+  .benefit h3{margin-bottom:12px;font-size:22px;}
+  .benefit p{font-size:16px;}
 
-  /* CÓMO TRABAJO */
-  .steps{display:grid;gap:16px;}
-  @media (min-width:640px){ .steps{grid-template-columns:repeat(2,1fr);gap:20px;} }
-  @media (min-width:1100px){ .steps{grid-template-columns:repeat(4,1fr);} }
-  .step{padding:30px 26px;}
-  .step-num{
-    display:flex;align-items:center;gap:12px;
-    font-size:13px;font-weight:500;letter-spacing:.2em;color:var(--text);
-    margin-bottom:22px;
+  /* PLANES */
+  .plans .glow{width:560px;height:560px;right:-320px;top:80px;--o:.12;}
+  .plan-tabs{
+    display:flex;width:max-content;max-width:100%;margin:0 auto 40px;
+    padding:6px;gap:4px;border:1px solid var(--line);border-radius:var(--pill);
+    background:var(--card);position:relative;z-index:1;
   }
-  .step-num svg{width:14px;height:14px;color:var(--pink);flex:none;}
-  .step h3{margin-bottom:10px;}
-  .step p{font-size:15px;}
-
-  /* TRABAJOS */
-  .work .glow{width:520px;height:520px;right:-300px;top:40px;--o:.14;}
-  .work-grid{display:grid;gap:20px;position:relative;z-index:1;}
-  @media (min-width:760px){ .work-grid{grid-template-columns:repeat(2,1fr);gap:24px;} }
-  .project{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;}
-  .project:hover{transform:translateY(-3px);}
-  .project:focus-visible{border-radius:var(--radius);}
-  .project-shot{aspect-ratio:16/10;background:var(--field-bg);border-bottom:1px solid var(--line);overflow:hidden;}
-  .project-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease;}
-  .project:hover .project-shot img{transform:scale(1.03);}
-  .project-body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:8px;flex:1;}
-  .project-type{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--text-2);}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
-  .tags li{font-size:13px;line-height:1.3;color:var(--text-2);border:1px solid var(--line);border-radius:var(--pill);padding:7px 14px;}
-  .project-link{margin-top:auto;padding-top:18px;font-size:15px;font-weight:500;color:var(--text);display:inline-flex;align-items:center;gap:8px;}
-  .project-link svg{width:16px;height:16px;color:var(--pink);}
-
-  /* SOBRE MÍ */
-  .about{display:grid;gap:40px;align-items:center;}
-  .about-art{
-    width:100%;max-width:380px;aspect-ratio:1/1;overflow:hidden;
-    display:flex;align-items:center;justify-content:center;
+  .plan-tab{
+    min-height:48px;padding:10px 26px;border:0;border-radius:var(--pill);
+    background:none;color:var(--text-2);cursor:pointer;
+    font-family:var(--font);font-size:15px;font-weight:500;
+    transition:background-color .2s ease, color .2s ease;
   }
-  .about-art svg{width:100%;height:100%;}
-  .about-text p + p{margin-top:16px;}
-  .about-text h2{margin-bottom:22px;}
-  .about-text p{font-size:17px;}
-  @media (max-width:599px){ .about-art{max-width:240px;} }
-  @media (min-width:860px){ .about{grid-template-columns:380px 1fr;gap:80px;} }
+  .plan-tab:hover{color:var(--text);}
+  .plan-tab[aria-selected="true"]{background:var(--pink);color:var(--on-pink);}
+  @media (max-width:420px){ .plan-tab{padding:10px 16px;font-size:14px;} }
+  .plans-layout{display:grid;gap:24px;align-items:start;position:relative;z-index:1;}
+  @media (min-width:1000px){ .plans-layout{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);} }
+  .plan{padding:36px 26px;}
+  .plan:hover{border-color:var(--line);}
+  @media (min-width:640px){ .plan{padding:48px;} }
+  .plan-tag{
+    display:inline-flex;align-items:center;min-height:30px;padding:4px 14px;
+    border:1px solid rgba(237,147,177,.4);border-radius:var(--pill);
+    font-size:13px;font-weight:500;color:var(--pink);
+  }
+  .plan h3{margin-top:18px;font-size:34px;line-height:1.1;letter-spacing:-.01em;}
+  .plan-for{margin-top:12px;font-size:17px;max-width:34em;}
+  .plan-price{
+    margin-top:28px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    font-size:24px;font-weight:600;color:var(--text);line-height:1.2;
+  }
+  .plan-includes{margin-top:30px;font-size:13px;font-weight:500;letter-spacing:.24em;color:var(--text);}
+  .plan-list{margin-top:18px;display:grid;gap:14px;}
+  @media (min-width:700px){ .plan-list{grid-template-columns:1fr 1fr;column-gap:32px;} }
+  .plan-list li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5;}
+  .plan-list li .tick{margin-top:2px;}
+  .plan-list li.all{grid-column:1 / -1;color:var(--text);font-weight:500;}
+  .plan .btn{margin-top:36px;}
+  @media (max-width:599px){ .plan .btn{width:100%;} }
+  .plans-side{display:grid;gap:24px;}
+  .side-card{padding:32px 28px;}
+  .side-card:hover{border-color:var(--line);}
+  .side-card h3{font-size:20px;}
+  .side-card > p{margin-top:8px;font-size:15px;}
+  .extras{margin-top:20px;display:grid;gap:12px;}
+  .extras li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--text);}
+  .extras svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--pink);}
 
-  /* CONTACTO */
+  /* COMPARATIVA */
+  .compare-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .compare-wrap:hover{border-color:var(--line);}
+  .compare-wrap:focus-visible{outline-offset:4px;}
+  .compare{width:100%;min-width:640px;border-collapse:collapse;font-size:15px;line-height:1.4;}
+  .compare th,.compare td{padding:18px 20px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;}
+  .compare tbody tr:last-child th,.compare tbody tr:last-child td{border-bottom:0;}
+  .compare thead th{color:var(--text);font-size:17px;font-weight:600;padding-top:26px;padding-bottom:22px;}
+  .compare thead th span{display:block;margin-top:4px;font-size:13px;font-weight:400;color:var(--text-2);}
+  .compare tbody th{text-align:left;font-weight:400;color:var(--text-2);}
+  .compare td{color:var(--text);}
+  .compare td .tick{display:inline-block;vertical-align:middle;}
+  .compare .no{color:var(--text-soft);}
+  .compare th:first-child{position:sticky;left:0;background:var(--card);z-index:1;width:30%;}
+  .compare-note{margin-top:16px;font-size:14px;text-align:center;}
+  /* Mobile: cada fila se convierte en una tarjeta con los tres planes */
+  @media (max-width:699px){
+    .compare{min-width:0;}
+    .compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+    .compare,.compare tbody,.compare tr,.compare th,.compare td{display:block;}
+    .compare tr{padding:20px 22px;border-bottom:1px solid var(--line);}
+    .compare tbody tr:last-child{border-bottom:0;}
+    .compare th,.compare td{padding:0;border:0;}
+    .compare tbody th{position:static;width:auto;background:none;color:var(--text);font-weight:600;font-size:16px;margin-bottom:10px;}
+    .compare td{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px 0;text-align:right;}
+    .compare td::before{content:attr(data-label);color:var(--text-2);text-align:left;}
+  }
+
+  /* CONTACTO / PRIMERA IDEA */
   .contact-sec .glow{width:520px;height:520px;left:-280px;bottom:-200px;--o:.16;}
   .contact{display:grid;gap:40px;align-items:start;position:relative;z-index:1;}
-  .contact-intro p{margin-top:18px;max-width:28em;font-size:17px;}
+  .contact-intro p{margin-top:18px;max-width:28em;font-size:18px;}
   @media (min-width:960px){ .contact{grid-template-columns:1fr 1.25fr;gap:80px;} }
   .form{padding:28px 20px;}
   .form:hover{border-color:var(--line);}
@@ -410,8 +449,9 @@
   .req{color:var(--pink);}
   .opt{font-weight:400;color:var(--text-2);}
   .field{margin-bottom:20px;}
-  .field label{display:block;font-size:14px;font-weight:500;color:var(--text);margin-bottom:8px;}
-  .field input,.field select,.field textarea{
+  .field label,.field legend{display:block;font-size:14px;font-weight:500;color:var(--text);margin-bottom:8px;}
+  fieldset.field{border:0;}
+  .field input:not([type="radio"]),.field select,.field textarea{
     width:100%;min-height:50px;
     background:var(--field-bg);
     border:1px solid var(--field-border);
@@ -421,7 +461,6 @@
     line-height:1.4;
     transition:border-color .2s ease, box-shadow .2s ease;
   }
-  .field textarea{resize:vertical;min-height:140px;}
   .field input::placeholder,.field textarea::placeholder{color:var(--text-soft);opacity:1;}
   .field select{
     appearance:none;-webkit-appearance:none;cursor:pointer;
@@ -432,18 +471,83 @@
   .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{
     outline:none;border-color:var(--pink);box-shadow:0 0 0 3px rgba(237,147,177,.3);
   }
+  .choices{display:flex;gap:12px;}
+  .choice{position:relative;flex:1;}
+  .choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;}
+  .choice span{
+    display:flex;align-items:center;justify-content:center;min-height:50px;
+    border:1px solid var(--field-border);border-radius:14px;background:var(--field-bg);
+    color:var(--text-2);font-size:15px;transition:border-color .2s ease, color .2s ease, background-color .2s ease;
+  }
+  .choice input:checked + span{border-color:var(--pink);color:var(--text);background:rgba(237,147,177,.1);}
+  .choice input:focus-visible + span{outline:2px solid var(--pink);outline-offset:3px;}
   .field [aria-invalid="true"]{border-color:var(--error);}
   .field-error{margin-top:6px;font-size:14px;color:var(--error);}
   .field-error:empty{display:none;}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
   .form .btn{width:100%;}
+  .form-privacy{margin-top:14px;font-size:14px;text-align:center;color:var(--text-2);}
   .form-status{margin-top:16px;font-size:15px;text-align:center;}
   .form-status:empty{display:none;}
   .form-status.success{color:var(--success);}
   .form-status.error{color:var(--error);}
 
+  /* CÓMO TRABAJO: línea de tiempo con una curva como conector */
+  .timeline-wrap{position:relative;}
+  .timeline{position:relative;display:grid;gap:36px;}
+  .timeline-curve{display:none;}
+  .t-step{position:relative;padding-left:76px;}
+  .t-step::before{ /* conector vertical en mobile */
+    content:'';position:absolute;left:27px;top:56px;bottom:-36px;width:1px;
+    background:linear-gradient(var(--pink), rgba(237,147,177,.1));
+  }
+  .t-step:last-child::before{display:none;}
+  .t-mark{
+    position:absolute;left:0;top:0;
+    width:56px;height:56px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--bg);border:1px solid rgba(237,147,177,.45);
+    color:var(--text);font-size:15px;font-weight:600;letter-spacing:.04em;
+  }
+  .t-step:last-child .t-mark{background:var(--pink);border-color:var(--pink);color:var(--on-pink);}
+  .t-step h3{margin-bottom:8px;padding-top:12px;}
+  .t-step p{font-size:16px;}
+  @media (min-width:900px){
+    .timeline{grid-template-columns:repeat(4,1fr);gap:32px;padding-top:0;}
+    .timeline-curve{display:block;position:absolute;left:0;right:0;top:0;width:100%;height:56px;overflow:visible;pointer-events:none;}
+    .t-step{padding-left:0;text-align:center;padding-top:88px;}
+    .t-step::before{display:none;}
+    .t-mark{left:50%;transform:translateX(-50%);}
+    .t-step h3{padding-top:0;}
+    .t-step p{max-width:24ch;margin:0 auto;}
+  }
+
+  /* CIERRE */
+  .closing{padding:124px 24px 72px;text-align:center;overflow:hidden;}
+  .closing:hover{border-color:var(--line);}
+  .closing-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .closing h2{position:relative;max-width:18ch;margin:0 auto;font-size:clamp(30px, 4.4vw, 54px);line-height:1.1;letter-spacing:-.02em;}
+  .closing h2 .pink{display:block;}
+  .closing .btn{position:relative;margin-top:36px;}
+  @media (min-width:768px){ .closing{padding:112px 48px;} }
+
+  /* Botón flotante de contacto (uno solo) */
+  .fab{
+    position:fixed;right:20px;bottom:20px;z-index:90;
+    width:58px;height:58px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--pink);color:var(--on-pink);
+    box-shadow:0 10px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08);
+    transition:opacity .25s ease, transform .25s ease, visibility .25s, background-color .2s ease;
+  }
+  .fab:hover{background:var(--pink-hover);}
+  .fab svg{width:26px;height:26px;}
+  .fab.is-hidden{opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;visibility:hidden;}
+  @media (min-width:768px){ .fab{right:28px;bottom:28px;} }
+
   /* FOOTER */
   .site-footer{margin-top:var(--section);border-top:1px solid var(--line);padding:36px 0;}
+  @media (max-width:767px){ .site-footer{padding-bottom:100px;} } /* que el botón flotante no tape el pie */
   .footer-inner{display:flex;flex-direction:column;gap:8px;}
   .site-footer p{font-size:14px;color:var(--text-2);}
   @media (min-width:768px){ .footer-inner{flex-direction:row;align-items:center;justify-content:space-between;} }
@@ -474,9 +578,9 @@
     <div class="nav-menu" id="navMenu">
       <ul>
         <li><a href="#inicio" aria-current="true">Inicio</a></li>
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#trabajos">Trabajos</a></li>
-        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#beneficios">Beneficios</a></li>
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#como-trabajo">Cómo trabajo</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
       <a href="#contacto" class="btn btn-line nav-cta">Hablemos
@@ -498,41 +602,110 @@
     <svg viewBox="0 0 1672 941" preserveAspectRatio="xMaxYMid slice">
       <defs>
         <linearGradient id="gA" gradientUnits="userSpaceOnUse" x1="1275" y1="0" x2="1672" y2="520">
-          <stop offset="0" stop-color="#EE6FAE" stop-opacity=".3"/>
-          <stop offset=".18" stop-color="#EE6FAE"/>
-          <stop offset=".57" stop-color="#EE6FAE"/>
-          <stop offset=".78" stop-color="#EE6FAE" stop-opacity="0"/>
+          <stop offset="0" stop-color="#ED93B1" stop-opacity=".3"/>
+          <stop offset=".18" stop-color="#ED93B1"/>
+          <stop offset=".57" stop-color="#ED93B1"/>
+          <stop offset=".78" stop-color="#ED93B1" stop-opacity="0"/>
         </linearGradient>
         <linearGradient id="gB" gradientUnits="userSpaceOnUse" x1="1672" y1="160" x2="1135" y2="941">
-          <stop offset="0" stop-color="#EE6FAE" stop-opacity=".35"/>
-          <stop offset=".4" stop-color="#EE6FAE"/>
-          <stop offset=".75" stop-color="#EE6FAE"/>
-          <stop offset="1" stop-color="#EE6FAE" stop-opacity=".25"/>
+          <stop offset="0" stop-color="#ED93B1" stop-opacity=".35"/>
+          <stop offset=".4" stop-color="#ED93B1"/>
+          <stop offset=".75" stop-color="#ED93B1"/>
+          <stop offset="1" stop-color="#ED93B1" stop-opacity=".25"/>
         </linearGradient>
         <linearGradient id="gC" gradientUnits="userSpaceOnUse" x1="1672" y1="435" x2="1110" y2="941">
-          <stop offset="0" stop-color="#EE6FAE"/>
-          <stop offset=".6" stop-color="#EE6FAE"/>
-          <stop offset="1" stop-color="#EE6FAE" stop-opacity=".3"/>
+          <stop offset="0" stop-color="#ED93B1"/>
+          <stop offset=".6" stop-color="#ED93B1"/>
+          <stop offset="1" stop-color="#ED93B1" stop-opacity=".3"/>
         </linearGradient>
         <radialGradient id="sparkGlow">
-          <stop offset="0" stop-color="#EE6FAE" stop-opacity=".5"/>
-          <stop offset=".35" stop-color="#EE6FAE" stop-opacity=".14"/>
-          <stop offset="1" stop-color="#EE6FAE" stop-opacity="0"/>
+          <stop offset="0" stop-color="#ED93B1" stop-opacity=".5"/>
+          <stop offset=".35" stop-color="#ED93B1" stop-opacity=".14"/>
+          <stop offset="1" stop-color="#ED93B1" stop-opacity="0"/>
         </radialGradient>
         <radialGradient id="sparkFill">
           <stop offset="0" stop-color="#FFE3F0"/>
           <stop offset=".3" stop-color="#F7A6CD"/>
-          <stop offset="1" stop-color="#EE6FAE"/>
+          <stop offset="1" stop-color="#ED93B1"/>
         </radialGradient>
         <linearGradient id="flare" x1="0" x2="1">
-          <stop offset="0" stop-color="#EE6FAE" stop-opacity="0"/>
+          <stop offset="0" stop-color="#ED93B1" stop-opacity="0"/>
           <stop offset=".5" stop-color="#F7A6CD" stop-opacity=".55"/>
-          <stop offset="1" stop-color="#EE6FAE" stop-opacity="0"/>
+          <stop offset="1" stop-color="#ED93B1" stop-opacity="0"/>
         </linearGradient>
+        <!-- Mockup ilustrado de una web en compu y celular (sin texto real) -->
+        <radialGradient id="mockShadow">
+          <stop offset="0" stop-color="#ED93B1" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#ED93B1" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="mockScreen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#120F18"/>
+          <stop offset="1" stop-color="#0B0910"/>
+        </linearGradient>
+        <g id="mockup" transform="translate(70 0)">
+          <ellipse cx="1130" cy="842" rx="330" ry="34" fill="url(#mockShadow)"/>
+          <!-- compu -->
+          <rect x="880" y="520" width="470" height="300" rx="16" fill="#16121D" stroke="#FFFFFF" stroke-opacity=".16"/>
+          <rect x="893" y="533" width="444" height="274" rx="7" fill="url(#mockScreen)"/>
+          <circle cx="1115" cy="526.5" r="2" fill="#FFFFFF" fill-opacity=".25"/>
+          <path d="M846 820 H 1384 L 1376 834 Q 1372 840 1362 840 H 868 Q 858 840 854 834 Z" fill="#1C1824" stroke="#FFFFFF" stroke-opacity=".14"/>
+          <rect x="1080" y="820" width="70" height="5" rx="2.5" fill="#FFFFFF" fill-opacity=".1"/>
+          <!-- pantalla: barra de navegación -->
+          <rect x="911" y="549" width="34" height="7" rx="3.5" fill="#FFFFFF"/>
+          <circle cx="950" cy="554" r="2.6" fill="#ED93B1"/>
+          <rect x="1078" y="550" width="22" height="4" rx="2" fill="#FFFFFF" fill-opacity=".35"/>
+          <rect x="1108" y="550" width="22" height="4" rx="2" fill="#FFFFFF" fill-opacity=".35"/>
+          <rect x="1138" y="550" width="22" height="4" rx="2" fill="#FFFFFF" fill-opacity=".35"/>
+          <rect x="1274" y="545" width="46" height="14" rx="7" fill="none" stroke="#ED93B1" stroke-width="1.2"/>
+          <rect x="911" y="568" width="409" height="1" fill="#FFFFFF" fill-opacity=".1"/>
+          <!-- pantalla: título, bajada y botones -->
+          <rect x="911" y="594" width="160" height="16" rx="5" fill="#FFFFFF"/>
+          <rect x="911" y="617" width="118" height="16" rx="5" fill="#FFFFFF"/>
+          <rect x="911" y="640" width="134" height="12" rx="5" fill="#ED93B1"/>
+          <rect x="911" y="664" width="150" height="5" rx="2.5" fill="#FFFFFF" fill-opacity=".3"/>
+          <rect x="911" y="675" width="120" height="5" rx="2.5" fill="#FFFFFF" fill-opacity=".3"/>
+          <rect x="911" y="692" width="68" height="18" rx="9" fill="#ED93B1"/>
+          <rect x="987" y="692" width="54" height="18" rx="9" fill="none" stroke="#FFFFFF" stroke-opacity=".7"/>
+          <!-- pantalla: curvas y destello -->
+          <path d="M1150 790 C 1190 720, 1240 660, 1320 640" fill="none" stroke="#ED93B1" stroke-opacity=".7" stroke-width="1.2"/>
+          <path d="M1175 560 C 1200 610, 1240 650, 1320 690" fill="none" stroke="#ED93B1" stroke-opacity=".35" stroke-width="1.2"/>
+          <circle cx="1243" cy="648" r="20" fill="url(#mockShadow)"/>
+          <path fill="#ED93B1" d="M1243 636 C 1243.7 645, 1245 646.3, 1255 648 C 1245 649.7, 1243.7 651, 1243 660 C 1242.3 651, 1241 649.7, 1231 648 C 1241 646.3, 1242.3 645, 1243 636 Z"/>
+          <!-- pantalla: tarjetas -->
+          <rect x="911" y="728" width="124" height="62" rx="8" fill="#15121C" stroke="#FFFFFF" stroke-opacity=".08"/>
+          <rect x="1045" y="728" width="124" height="62" rx="8" fill="#15121C" stroke="#FFFFFF" stroke-opacity=".08"/>
+          <circle cx="927" cy="745" r="6" fill="none" stroke="#ED93B1" stroke-width="1.2"/>
+          <circle cx="1061" cy="745" r="6" fill="none" stroke="#ED93B1" stroke-width="1.2"/>
+          <rect x="921" y="760" width="70" height="5" rx="2.5" fill="#FFFFFF" fill-opacity=".55"/>
+          <rect x="921" y="771" width="92" height="4" rx="2" fill="#FFFFFF" fill-opacity=".22"/>
+          <rect x="1055" y="760" width="70" height="5" rx="2.5" fill="#FFFFFF" fill-opacity=".55"/>
+          <rect x="1055" y="771" width="92" height="4" rx="2" fill="#FFFFFF" fill-opacity=".22"/>
+          <!-- celular -->
+          <rect x="1296" y="610" width="128" height="252" rx="22" fill="#16121D" stroke="#FFFFFF" stroke-opacity=".2"/>
+          <rect x="1304" y="618" width="112" height="236" rx="16" fill="url(#mockScreen)"/>
+          <rect x="1342" y="624" width="36" height="8" rx="4" fill="#07060A"/>
+          <rect x="1316" y="644" width="26" height="6" rx="3" fill="#FFFFFF"/>
+          <circle cx="1346" cy="648" r="2" fill="#ED93B1"/>
+          <rect x="1392" y="644" width="12" height="2" rx="1" fill="#FFFFFF" fill-opacity=".6"/>
+          <rect x="1392" y="648" width="12" height="2" rx="1" fill="#FFFFFF" fill-opacity=".6"/>
+          <rect x="1316" y="670" width="76" height="11" rx="4" fill="#FFFFFF"/>
+          <rect x="1316" y="686" width="56" height="11" rx="4" fill="#FFFFFF"/>
+          <rect x="1316" y="702" width="64" height="9" rx="4" fill="#ED93B1"/>
+          <rect x="1316" y="719" width="84" height="4" rx="2" fill="#FFFFFF" fill-opacity=".3"/>
+          <rect x="1316" y="728" width="70" height="4" rx="2" fill="#FFFFFF" fill-opacity=".3"/>
+          <rect x="1316" y="742" width="88" height="16" rx="8" fill="#ED93B1"/>
+          <rect x="1316" y="768" width="88" height="34" rx="7" fill="#15121C" stroke="#FFFFFF" stroke-opacity=".08"/>
+          <rect x="1316" y="808" width="88" height="34" rx="7" fill="#15121C" stroke="#FFFFFF" stroke-opacity=".08"/>
+          <circle cx="1328" cy="785" r="5" fill="none" stroke="#ED93B1" stroke-width="1.1"/>
+          <circle cx="1328" cy="825" r="5" fill="none" stroke="#ED93B1" stroke-width="1.1"/>
+          <rect x="1340" y="782" width="52" height="4" rx="2" fill="#FFFFFF" fill-opacity=".45"/>
+          <rect x="1340" y="822" width="52" height="4" rx="2" fill="#FFFFFF" fill-opacity=".45"/>
+        </g>
       </defs>
       <path class="curve draw" pathLength="1" stroke="url(#gA)" stroke-opacity=".45" d="M1275 0 C 1195 70, 1160 160, 1180 240 C 1200 330, 1250 400, 1310 443 C 1400 505, 1540 525, 1720 515"/>
       <path class="curve draw d2" pathLength="1" stroke="url(#gB)" stroke-opacity=".4" d="M1672 160 C 1520 240, 1390 340, 1310 443 C 1220 560, 1165 740, 1135 941"/>
       <path class="curve draw d3" pathLength="1" stroke="url(#gC)" stroke-opacity=".9" d="M1672 435 C 1480 490, 1230 620, 1110 941"/>
+      <use href="#mockup" class="mock-in-hero"/>
       <!-- el destello -->
       <g class="spark">
         <circle cx="1310" cy="443" r="80" fill="url(#sparkGlow)"/>
@@ -551,210 +724,182 @@
       <a href="#contacto" class="btn btn-pink">Empezar proyecto
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a href="#trabajos" class="btn btn-outline">Ver trabajos</a>
+      <a href="#planes" class="btn btn-outline">Ver planes</a>
     </div>
+    <svg class="hero-mock" viewBox="900 500 610 375" aria-hidden="true"><use href="#mockup"/></svg>
   </div>
 
   <div class="scroll-cue">
-    <a href="#historia" aria-label="Bajar a la siguiente sección">
+    <a href="#beneficios" aria-label="Bajar a la siguiente sección">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6.5 14.5 12 20l5.5-5.5"/></svg>
     </a>
   </div>
 </section>
 
-<!-- LA HISTORIA -->
-<section id="historia" aria-labelledby="historia-titulo">
+<!-- BENEFICIOS -->
+<section id="beneficios" class="benefits" aria-labelledby="beneficios-titulo">
+  <div class="glow" aria-hidden="true"></div>
   <div class="container">
-    <div class="card story reveal">
-      <svg class="story-curve" viewBox="0 0 460 260" fill="none" aria-hidden="true">
-        <path class="curve" stroke-width="1.4" stroke-opacity=".7" d="M60 300 C 140 240, 220 190, 300 150 S 420 80, 480 40"/>
-        <path class="curve" stroke-width="1.4" stroke-opacity=".45" d="M480 270 C 420 230, 360 190, 300 150 S 200 60, 150 -20"/>
-        <circle cx="300" cy="150" r="34" fill="#ED93B1" fill-opacity=".14"/>
-        <path fill="#ED93B1" d="M300 136 C 301 147, 303 149, 314 150 C 303 151, 301 153, 300 164 C 299 153, 297 151, 286 150 C 297 149, 299 147, 300 136 Z"/>
-      </svg>
-      <div>
-        <p class="label">La historia</p>
-        <h2 id="historia-titulo">Un vértice es el punto donde <span class="pink">dos líneas</span> se encuentran.</h2>
-        <p><strong>Vertex es eso:</strong> el punto donde tu negocio y tus clientes se encuentran.</p>
+    <div class="section-head center reveal">
+      <p class="label">Beneficios</p>
+      <h2 id="beneficios-titulo">Mucho más que <span class="pink">estar en internet</span></h2>
+      <p>Tu web trabaja por vos todos los días, también cuando no estás atendiendo.</p>
+    </div>
+    <div class="benefits-grid">
+      <article class="card benefit reveal">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6.5 13.5l3-3 2.5 2.5 2-2 3.5 3.5"/></svg>
+        </div>
+        <h3>Mostrá lo que hacés</h3>
+        <p>Tus servicios, tus productos y tu forma de trabajar en un solo lugar, ordenados y lindos de ver.</p>
+      </article>
+      <article class="card benefit reveal">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.5-4.4A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/></svg>
+        </div>
+        <h3>Que te escriban fácil</h3>
+        <p>Botón de WhatsApp y formulario siempre a mano, para que consultarte sea cuestión de un toque.</p>
+      </article>
+      <article class="card benefit reveal">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8 10.5h5M10.5 8v5"/></svg>
+        </div>
+        <h3>Que te encuentren en Google</h3>
+        <p>Tu web preparada para aparecer cuando alguien busca lo que ofrecés.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section id="planes" class="plans" aria-labelledby="planes-titulo">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="label">Planes</p>
+      <h2 id="planes-titulo">Elegí tu <span class="pink">plan</span></h2>
+      <p>Tres puntos de partida. Si no sabés cuál te conviene, escribime y lo vemos juntos.</p>
+    </div>
+    <div class="plan-tabs" role="tablist" aria-label="Planes">
+        <button type="button" class="plan-tab" role="tab" id="tab-presencia" aria-controls="panel-presencia" aria-selected="false" tabindex="-1">Presencia</button>
+        <button type="button" class="plan-tab" role="tab" id="tab-negocio" aria-controls="panel-negocio" aria-selected="true">Negocio</button>
+        <button type="button" class="plan-tab" role="tab" id="tab-tienda" aria-controls="panel-tienda" aria-selected="false" tabindex="-1">Tienda</button>
+    </div>
+    <div class="plans-layout">
+      <div class="plans-panels">
+        <article class="card plan" role="tabpanel" id="panel-presencia" aria-labelledby="tab-presencia" tabindex="0" hidden>
+          <span class="plan-tag">Para arrancar</span>
+          <h3>Plan Presencia</h3>
+          <p class="plan-for">Para quien necesita estar en internet con una web clara, que se vea bien y sea fácil de contactar.</p>
+          <!-- TODO VERTEX: cuando tengas el precio del plan Presencia, reemplazar "Consultá el valor" por el monto ([Precio a definir]). -->
+          <p class="plan-price">Consultá el valor</p>
+          <p class="plan-includes">INCLUYE</p>
+          <ul class="plan-list">
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Web de una página</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Versión para celular</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Botón de WhatsApp</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>SEO básico</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>2 rondas de cambios</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Diagnóstico express de tu presencia online</span></li>
+          </ul>
+          <a href="#contacto" class="btn btn-pink" data-plan="Presencia">Consultar por este plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card plan" role="tabpanel" id="panel-negocio" aria-labelledby="tab-negocio" tabindex="0">
+          <span class="plan-tag">Para crecer</span>
+          <h3>Plan Negocio</h3>
+          <p class="plan-for">Para negocios que quieren mostrar sus servicios, recibir turnos o consultas y saber cómo les va.</p>
+          <!-- TODO VERTEX: cuando tengas el precio del plan Negocio, reemplazar "Consultá el valor" por el monto ([Precio a definir]). -->
+          <p class="plan-price">Consultá el valor</p>
+          <p class="plan-includes">INCLUYE</p>
+          <ul class="plan-list">
+            <li class="all"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Todo lo de Presencia, más:</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Hasta 5 secciones</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Catálogo o turnos</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Formulario de contacto</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ayuda con tu perfil de Google</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Medición de visitas y consultas</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>3 rondas de cambios</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Una videollamada para enseñarte a usarla</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Auditoría UX express con revisión antes de publicar</span></li>
+          </ul>
+          <a href="#contacto" class="btn btn-pink" data-plan="Negocio">Consultar por este plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card plan" role="tabpanel" id="panel-tienda" aria-labelledby="tab-tienda" tabindex="0" hidden>
+          <span class="plan-tag">Para vender online</span>
+          <h3>Plan Tienda</h3>
+          <p class="plan-for">Para vender tus productos online y recibir los pedidos directo en tu WhatsApp.</p>
+          <!-- TODO VERTEX: cuando tengas el precio del plan Tienda, reemplazar "Consultá el valor" por el monto ([Precio a definir]). -->
+          <p class="plan-price">Consultá el valor</p>
+          <p class="plan-includes">INCLUYE</p>
+          <ul class="plan-list">
+            <li class="all"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Todo lo de Negocio, más:</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tienda con carrito y pedidos por WhatsApp</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Panel para cargar tus productos</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Capacitación para usar el panel</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Auditoría UX completa con prueba del recorrido de compra</span></li>
+          </ul>
+          <a href="#contacto" class="btn btn-pink" data-plan="Tienda">Consultar por este plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+      <div class="plans-side">
+        <aside class="card side-card" aria-labelledby="extras-titulo">
+          <h3 id="extras-titulo">Extras</h3>
+          <p>Se pueden sumar a cualquier plan. Consultame por el que necesites.</p>
+          <ul class="extras">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Dominio y hosting a tu nombre</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Cambios mensuales</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Rediseño de una web existente</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Auditoría UX completa</span></li>
+          </ul>
+        </aside>
+        <!-- TODO VERTEX: escribir qué NO incluyen los planes y sacar el atributo hidden de esta tarjeta. -->
+        <aside class="card side-card" aria-labelledby="aclaracion-titulo" hidden>
+          <h3 id="aclaracion-titulo">Aclaración</h3>
+          <p>[Texto a definir]</p>
+        </aside>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SERVICIOS -->
-<section id="servicios" class="services" aria-labelledby="servicios-titulo">
-  <div class="glow" aria-hidden="true"></div>
+<!-- COMPARATIVA -->
+<section id="comparativa" aria-labelledby="comparativa-titulo">
   <div class="container">
-    <div class="section-head reveal">
-      <p class="label">Servicios</p>
-      <h2 id="servicios-titulo">Lo que tu negocio <span class="pink">puede tener</span></h2>
+    <div class="section-head center reveal">
+      <p class="label">Comparativa</p>
+      <h2 id="comparativa-titulo">¿Qué plan va mejor <span class="pink">con vos</span>?</h2>
     </div>
-    <div class="services-grid">
-      <article class="card service reveal">
-        <div class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        </div>
-        <h3>Diseño web</h3>
-        <p>Diseño tu sitio a medida, con tu marca, para que quien entre entienda rápido qué hacés y cómo contactarte.</p>
-      </article>
-      <article class="card service reveal">
-        <div class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.1 11.1a2 2 0 0 1-2 1.9H8.1a2 2 0 0 1-2-1.9L5 8z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg>
-        </div>
-        <h3>Tiendas online</h3>
-        <p>Tu catálogo con carrito, pedidos que te llegan por WhatsApp y un panel para que cargues tus productos.</p>
-      </article>
-      <article class="card service reveal">
-        <div class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 15l2.2 2 4.8-4.5"/></svg>
-        </div>
-        <h3>Turnos y consultas por WhatsApp</h3>
-        <p>Botones y formularios para que te pidan turno o te hagan consultas directo por WhatsApp.</p>
-      </article>
-      <article class="card service reveal">
-        <div class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-        </div>
-        <h3>Ajustes y cambios</h3>
-        <p>Si ya tenés una web, la reviso y la mejoro. También cambio textos, fotos y secciones cuando lo necesitás.</p>
-      </article>
+    <div class="card compare-wrap reveal" role="region" aria-labelledby="comparativa-titulo" tabindex="0">
+      <table class="compare">
+        <caption class="sr-only">Qué incluye cada plan</caption>
+        <thead>
+          <tr><th scope="col"><span class="sr-only">Característica</span></th><th scope="col">Presencia</th><th scope="col">Negocio</th><th scope="col">Tienda</th></tr>
+        </thead>
+        <tbody>
+            <tr><th scope="row">Secciones</th><td data-label="Presencia">1 página</td><td data-label="Negocio">Hasta 5</td><td data-label="Tienda">Hasta 5 + tienda</td></tr>
+            <tr><th scope="row">Catálogo o tienda</th><td data-label="Presencia"><span class="no" aria-hidden="true">—</span><span class="sr-only">No incluye</span></td><td data-label="Negocio">Catálogo</td><td data-label="Tienda">Tienda con carrito</td></tr>
+            <tr><th scope="row">Turnos</th><td data-label="Presencia"><span class="no" aria-hidden="true">—</span><span class="sr-only">No incluye</span></td><td data-label="Negocio"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Incluye</span></td><td data-label="Tienda"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Incluye</span></td></tr>
+            <tr><th scope="row">Panel propio</th><td data-label="Presencia"><span class="no" aria-hidden="true">—</span><span class="sr-only">No incluye</span></td><td data-label="Negocio"><span class="no" aria-hidden="true">—</span><span class="sr-only">No incluye</span></td><td data-label="Tienda"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Incluye</span></td></tr>
+            <tr><th scope="row">SEO</th><td data-label="Presencia">Básico</td><td data-label="Negocio">Básico + perfil de Google</td><td data-label="Tienda">Básico + perfil de Google</td></tr>
+            <tr><th scope="row">Medición de visitas y consultas</th><td data-label="Presencia"><span class="no" aria-hidden="true">—</span><span class="sr-only">No incluye</span></td><td data-label="Negocio"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Incluye</span></td><td data-label="Tienda"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Incluye</span></td></tr>
+            <tr><th scope="row">Rondas de cambios</th><td data-label="Presencia">2</td><td data-label="Negocio">3</td><td data-label="Tienda">3</td></tr>
+            <tr><th scope="row">Capacitación</th><td data-label="Presencia"><span class="no" aria-hidden="true">—</span><span class="sr-only">No incluye</span></td><td data-label="Negocio">Videollamada</td><td data-label="Tienda">Videollamada + panel</td></tr>
+            <tr><th scope="row">Diagnóstico o auditoría UX</th><td data-label="Presencia">Diagnóstico express</td><td data-label="Negocio">Auditoría UX express</td><td data-label="Tienda">Auditoría UX completa</td></tr>
+        </tbody>
+      </table>
     </div>
+    <p class="compare-note">En el plan Negocio elegís catálogo o turnos.</p>
   </div>
 </section>
 
-<!-- CÓMO TRABAJO -->
-<section id="como-trabajo" aria-labelledby="proceso-titulo">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="label">Cómo trabajo</p>
-      <h2 id="proceso-titulo">Cuatro pasos, <span class="pink">sin vueltas</span></h2>
-    </div>
-    <ol class="steps">
-      <li class="card step reveal">
-        <span class="step-num"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0 C 10.6 8, 12 9.4, 20 10 C 12 10.6, 10.6 12, 10 20 C 9.4 12, 8 10.6, 0 10 C 8 9.4, 9.4 8, 10 0 Z"/></svg>01</span>
-        <h3>Charlamos</h3>
-        <p>Me contás de tu negocio, qué querés lograr y a quién le querés hablar.</p>
-      </li>
-      <li class="card step reveal">
-        <span class="step-num"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0 C 10.6 8, 12 9.4, 20 10 C 12 10.6, 10.6 12, 10 20 C 9.4 12, 8 10.6, 0 10 C 8 9.4, 9.4 8, 10 0 Z"/></svg>02</span>
-        <h3>Te muestro una idea</h3>
-        <p>Te muestro una propuesta de diseño para que la veas antes de construir nada.</p>
-      </li>
-      <li class="card step reveal">
-        <span class="step-num"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0 C 10.6 8, 12 9.4, 20 10 C 12 10.6, 10.6 12, 10 20 C 9.4 12, 8 10.6, 0 10 C 8 9.4, 9.4 8, 10 0 Z"/></svg>03</span>
-        <h3>La construimos</h3>
-        <p>Armo la web, te muestro los avances y sumo tus comentarios en cada etapa.</p>
-      </li>
-      <li class="card step reveal">
-        <span class="step-num"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0 C 10.6 8, 12 9.4, 20 10 C 12 10.6, 10.6 12, 10 20 C 9.4 12, 8 10.6, 0 10 C 8 9.4, 9.4 8, 10 0 Z"/></svg>04</span>
-        <h3>La publicamos</h3>
-        <p>La publico, la revisamos juntos y queda lista para compartir con tus clientes.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- TRABAJOS -->
-<section id="trabajos" class="work" aria-labelledby="trabajos-titulo">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="label">Trabajos</p>
-      <h2 id="trabajos-titulo">Algunos <span class="pink">proyectos</span></h2>
-      <p>Sitios que diseñé y construí. Tocá cualquiera para verlo publicado.</p>
-    </div>
-    <!-- TODO VERTEX: revisar el tipo de proyecto y las etiquetas de cada tarjeta (las armé mirando cada sitio). -->
-    <div class="work-grid">
-      <a class="card project reveal" href="https://bogadosofia.github.io/Celina-Segundo/" target="_blank" rel="noopener">
-        <div class="project-shot"><img src="img/celi-segundo.webp" alt="Página de inicio del sitio de Celi Segundo" width="1200" height="750" loading="lazy" decoding="async"></div>
-        <div class="project-body">
-          <span class="project-type">Página de venta · mentoría</span>
-          <h3>Celi Segundo</h3>
-          <ul class="tags" aria-label="Qué incluye">
-            <li>Programa por plataforma</li>
-            <li>Precios y cronograma</li>
-            <li>Consultas por WhatsApp</li>
-          </ul>
-          <span class="project-link">Ver sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
-        </div>
-      </a>
-      <a class="card project reveal" href="https://bogadosofia.github.io/la-torre-oscura/" target="_blank" rel="noopener">
-        <div class="project-shot"><img src="img/la-torre-oscura.webp" alt="Página de inicio del sitio de La Torre Oscura" width="1200" height="750" loading="lazy" decoding="async"></div>
-        <div class="project-body">
-          <span class="project-type">Sitio · club de ajedrez escolar</span>
-          <h3>La Torre Oscura</h3>
-          <ul class="tags" aria-label="Qué incluye">
-            <li>Formulario de inscripción</li>
-            <li>Horarios y reglamento</li>
-          </ul>
-          <span class="project-link">Ver sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
-        </div>
-      </a>
-      <a class="card project reveal" href="https://bogadosofia.github.io/Encinas/" target="_blank" rel="noopener">
-        <div class="project-shot"><img src="img/encinas.webp" alt="Página de inicio del sitio de Encinas" width="1200" height="750" loading="lazy" decoding="async"></div>
-        <div class="project-body">
-          <span class="project-type">Sitio · estudio de diseño gráfico</span>
-          <h3>Encinas</h3>
-          <ul class="tags" aria-label="Qué incluye">
-            <li>Muestra de trabajos</li>
-            <li>Servicios y proceso</li>
-          </ul>
-          <span class="project-link">Ver sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
-        </div>
-      </a>
-      <!-- FirVet es una demo propia, no una clienta: se muestra como concepto. -->
-      <a class="card project reveal" href="https://bogadosofia.github.io/FirVet/" target="_blank" rel="noopener">
-        <div class="project-shot"><img src="img/veterinaria.webp" alt="Página de inicio del concepto de sitio para una veterinaria" width="1200" height="750" loading="lazy" decoding="async"></div>
-        <div class="project-body">
-          <span class="project-type">Concepto · veterinaria</span>
-          <h3>Sitio para una veterinaria</h3>
-          <ul class="tags" aria-label="Qué incluye">
-            <li>Turnos por WhatsApp</li>
-            <li>Tienda con carrito</li>
-            <li>Panel de productos</li>
-          </ul>
-          <span class="project-link">Ver concepto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- SOBRE MÍ -->
-<section id="sobre-mi" aria-labelledby="sobre-titulo">
-  <div class="container about">
-    <!-- TODO VERTEX: reemplazar este bloque por tu ilustración o avatar (sin foto), por ejemplo:
-         <img class="card about-art" src="img/avatar.webp" alt="Ilustración de Sofi" width="760" height="760"> -->
-    <div class="card about-art reveal" aria-hidden="true">
-      <svg viewBox="0 0 380 380" fill="none">
-        <path class="curve" stroke-width="1.4" stroke-opacity=".75" d="M-20 300 C 80 280, 150 230, 190 190 S 300 80, 400 60"/>
-        <path class="curve" stroke-width="1.4" stroke-opacity=".45" d="M400 320 C 300 290, 230 240, 190 190 S 110 70, 60 -20"/>
-        <circle cx="190" cy="190" r="70" fill="url(#aboutGlow)"/>
-        <defs>
-          <radialGradient id="aboutGlow"><stop offset="0" stop-color="#ED93B1" stop-opacity=".4"/><stop offset="1" stop-color="#ED93B1" stop-opacity="0"/></radialGradient>
-        </defs>
-        <path fill="#ED93B1" d="M190 166 C 192 184, 196 188, 214 190 C 196 192, 192 196, 190 214 C 188 196, 184 192, 166 190 C 184 188, 188 184, 190 166 Z"/>
-      </svg>
-    </div>
-    <div class="about-text reveal">
-      <p class="label">Sobre mí</p>
-      <h2 id="sobre-titulo">Hola, soy <span class="pink">Sofi</span></h2>
-      <!-- TODO VERTEX: revisar este texto (es el que ya tenías, pasado a la voz nueva) y sumar con tus palabras por qué empezaste. -->
-      <p>Empecé Vertex para ayudar a negocios como el tuyo a tener una presencia profesional en internet.</p>
-      <p>Diseño sitios modernos, rápidos y que se ven bien en el celular. Para mí, una buena web no solo tiene que verse linda: también tiene que ayudarte a conseguir clientes.</p>
-      <p>Trabajo con vos de cerca: te muestro los avances y sumo tus comentarios en cada etapa.</p>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACTO -->
+<!-- PRIMERA IDEA / CONTACTO -->
 <section id="contacto" class="contact-sec" aria-labelledby="contacto-titulo">
   <div class="glow" aria-hidden="true"></div>
   <div class="container contact">
     <div class="contact-intro reveal">
-      <p class="label">Contacto</p>
-      <h2 id="contacto-titulo">Contame qué <span class="pink">necesitás</span></h2>
-      <p>Completá el formulario con lo que tengas en mente. Te respondo lo antes posible.</p>
+      <p class="label">Primera idea</p>
+      <h2 id="contacto-titulo">Te muestro una idea <span class="pink">antes de empezar</span></h2>
+      <p>Contame a qué te dedicás y te preparo una primera idea de cómo podría verse tu web. Si te gusta, seguimos.</p>
     </div>
     <!-- TODO VERTEX: si algún día tenés un email de Vertex (no el personal), se puede sumar acá como alternativa. -->
     <form class="card form reveal" action="https://formspree.io/f/mvzeqlwj" method="POST" id="contactForm" novalidate aria-describedby="formLegend">
@@ -774,32 +919,114 @@
         </div>
       </div>
       <div class="field">
-        <label for="need">¿Qué necesitás? <span class="opt">(opcional)</span></label>
-        <select id="need" name="necesidad">
-          <option value="">Elegí una opción</option>
-          <option>Una web nueva</option>
-          <option>Mejorar mi web</option>
-          <option>Una tienda online</option>
-          <option>Otra cosa</option>
-        </select>
+        <label for="rubro">Rubro o actividad <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="rubro" name="rubro" required minlength="2" placeholder="Por ejemplo: peluquería, estudio contable, ropa" aria-describedby="rubro-error">
+        <p class="field-error" id="rubro-error"></p>
       </div>
       <div class="field">
-        <label for="message">Mensaje <span class="opt">(opcional)</span></label>
-        <textarea id="message" name="mensaje" autocomplete="off" placeholder="Contame de tu negocio y qué te gustaría lograr"></textarea>
+        <label for="plan">Plan que te interesa <span class="opt">(opcional)</span></label>
+        <select id="plan" name="plan">
+          <option value="">Todavía no sé</option>
+          <option>Presencia</option>
+          <option>Negocio</option>
+          <option>Tienda</option>
+        </select>
       </div>
-      <button type="submit" class="btn btn-pink" id="submitBtn">Enviar mensaje
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </button>
+      <fieldset class="field">
+        <legend>¿Tenés web? <span class="opt">(opcional)</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="tiene_web" value="Sí" id="webSi"><span>Sí</span></label>
+          <label class="choice"><input type="radio" name="tiene_web" value="No" id="webNo"><span>No</span></label>
+        </div>
+      </fieldset>
+      <div class="field" id="webLinkField" hidden>
+        <label for="webLink">Link de tu web <span class="opt">(opcional)</span></label>
+        <input type="text" id="webLink" name="link_web" inputmode="url" autocomplete="url" placeholder="tunegocio.com">
+      </div>
+      <button type="submit" class="btn btn-pink" id="submitBtn">Quiero ver mi idea <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="form-privacy">Tus datos se usan solo para responderte.</p>
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
 
+<!-- CÓMO TRABAJO -->
+<section id="como-trabajo" aria-labelledby="proceso-titulo">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="label">Cómo trabajo</p>
+      <h2 id="proceso-titulo">Cuatro pasos, <span class="pink">sin vueltas</span></h2>
+    </div>
+    <div class="timeline-wrap">
+      <svg class="timeline-curve" viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="tlGrad" x1="0" x2="1">
+            <stop offset="0" stop-color="#ED93B1" stop-opacity="0"/>
+            <stop offset=".12" stop-color="#ED93B1" stop-opacity=".7"/>
+            <stop offset=".88" stop-color="#ED93B1" stop-opacity=".7"/>
+            <stop offset="1" stop-color="#ED93B1" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path fill="none" stroke="url(#tlGrad)" stroke-width="1.4" vector-effect="non-scaling-stroke" d="M0 50 C 40 50, 80 40, 114 28 C 200 -4, 285 60, 371 28 C 457 -4, 543 60, 629 28 C 715 -4, 800 60, 886 28 C 920 16, 960 6, 1000 6"/>
+      </svg>
+      <ol class="timeline">
+      <li class="t-step reveal">
+        <span class="t-mark" aria-hidden="true">01</span>
+        <h3><span class="sr-only">Paso 1: </span>Charlamos</h3>
+        <p>Me contás de tu negocio, qué querés lograr y a quién le querés hablar.</p>
+      </li>
+      <li class="t-step reveal">
+        <span class="t-mark" aria-hidden="true">02</span>
+        <h3><span class="sr-only">Paso 2: </span>Te muestro una idea</h3>
+        <p>Te preparo una propuesta de diseño para que la veas antes de construir nada.</p>
+      </li>
+      <li class="t-step reveal">
+        <span class="t-mark" aria-hidden="true">03</span>
+        <h3><span class="sr-only">Paso 3: </span>La construimos</h3>
+        <p>Armo la web, te muestro los avances y sumo tus comentarios en cada etapa.</p>
+      </li>
+      <li class="t-step reveal">
+        <span class="t-mark" aria-hidden="true">04</span>
+        <h3><span class="sr-only">Paso 4: </span>La publicamos</h3>
+        <p>La publico, la revisamos juntos y queda lista para compartir con tus clientes.</p>
+      </li>
+      </ol>
+    </div>
+    <!-- TODO VERTEX: forma de pago (la definís con tu familia). Cuando esté, agregar un párrafo acá debajo de los pasos. -->
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section id="cierre" aria-labelledby="cierre-titulo">
+  <div class="container">
+    <div class="card closing reveal">
+      <svg class="closing-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="closeGlow"><stop offset="0" stop-color="#ED93B1" stop-opacity=".45"/><stop offset=".4" stop-color="#ED93B1" stop-opacity=".12"/><stop offset="1" stop-color="#ED93B1" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path class="curve" stroke-width="1.3" stroke-opacity=".5" d="M-20 400 C 260 380, 520 300, 600 70 C 680 300, 940 380, 1220 400"/>
+        <path class="curve" stroke-width="1.3" stroke-opacity=".25" d="M-20 300 C 300 260, 480 180, 600 70 C 720 180, 900 260, 1220 300"/>
+        <g class="spark">
+          <circle cx="600" cy="70" r="70" fill="url(#closeGlow)"/>
+          <path fill="#ED93B1" d="M600 44 C 601.56 63.5, 606.5 68.44, 626 70 C 606.5 71.56, 601.56 76.5, 600 96 C 598.44 76.5, 593.5 71.56, 574 70 C 593.5 68.44, 598.44 63.5, 600 44 Z"/>
+        </g>
+      </svg>
+      <h2 id="cierre-titulo">Tus próximos clientes te están buscando. <span class="pink">Que te encuentren.</span></h2>
+      <a href="#contacto" class="btn btn-pink">Empezar proyecto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<!-- Botón flotante de contacto (uno solo en toda la página) -->
+<a href="#contacto" class="fab" id="fab" aria-label="Escribime">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.5-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg>
+</a>
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <a href="#inicio" class="logo" aria-label="Vertex, volver al inicio">Vertex<span class="dot">.</span></a>
+    <a href="#inicio" class="logo" aria-label="Vertex, volver al inicio">Vertex<span class="dot" aria-hidden="true"></span></a>
     <p>Vertex · Diseño web en Corrientes</p>
     <p>&copy; 2026</p>
   </div>
@@ -831,7 +1058,7 @@
 
   /* Ítem activo del menú según la sección visible */
   const navLinks = [...navMenu.querySelectorAll('ul a')];
-  const spy = { inicio:'inicio', historia:'inicio', servicios:'servicios', 'como-trabajo':'servicios', trabajos:'trabajos', 'sobre-mi':'sobre-mi', contacto:'contacto' };
+  const spy = { inicio:'inicio', beneficios:'beneficios', planes:'planes', comparativa:'planes', contacto:'contacto', 'como-trabajo':'como-trabajo', cierre:'como-trabajo' };
   if ('IntersectionObserver' in window) {
     const so = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -858,6 +1085,48 @@
     });
   }
 
+  /* Planes: pestañas accesibles (flechas, Inicio y Fin) */
+  const tabs = [...document.querySelectorAll('.plan-tab')];
+  function selectTab(tab, focus){
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', e => {
+      const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (k === undefined) return;
+      e.preventDefault();
+      selectTab(tabs[(k + tabs.length) % tabs.length], true);
+    });
+  });
+
+  /* "Consultar por este plan": deja el plan elegido en el formulario */
+  const planSelect = document.getElementById('plan');
+  document.querySelectorAll('[data-plan]').forEach(btn => btn.addEventListener('click', () => { planSelect.value = btn.dataset.plan; }));
+
+  /* "¿Tenés web?": si responde que sí, aparece el campo del link */
+  const webLinkField = document.getElementById('webLinkField');
+  document.querySelectorAll('input[name="tiene_web"]').forEach(r => r.addEventListener('change', () => {
+    webLinkField.hidden = !document.getElementById('webSi').checked;
+  }));
+
+  /* Botón flotante: se esconde en el hero y cuando el formulario está a la vista */
+  const fab = document.getElementById('fab');
+  if ('IntersectionObserver' in window) {
+    const seen = new Set();
+    const fo = new IntersectionObserver(entries => {
+      entries.forEach(en => en.isIntersecting ? seen.add(en.target.id) : seen.delete(en.target.id));
+      fab.classList.toggle('is-hidden', seen.size > 0);
+    }, { threshold: 0.25 });
+    ['inicio', 'contacto'].forEach(id => fo.observe(document.getElementById(id)));
+  }
+
   /* Formulario (Formspree) */
   const form = document.getElementById('contactForm');
   const statusEl = document.getElementById('formStatus');
@@ -865,8 +1134,9 @@
   const MESSAGES = {
     name:  { valueMissing: 'Escribí tu nombre.', tooShort: 'El nombre es muy corto.' },
     email: { valueMissing: 'Escribí tu email para que pueda responderte.', typeMismatch: 'Revisá el email (por ejemplo: nombre@correo.com).' },
+    rubro: { valueMissing: 'Contame a qué te dedicás.', tooShort: 'Contame un poco más.' },
   };
-  const required = ['name', 'email'].map(id => document.getElementById(id));
+  const required = ['name', 'email', 'rubro'].map(id => document.getElementById(id));
   function validate(input){
     let msg = '';
     if (!input.validity.valid) {
@@ -897,6 +1167,7 @@
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
       if (res.ok) {
         form.reset();
+        webLinkField.hidden = true;
         statusEl.className = 'form-status success';
         statusEl.textContent = '¡Listo! Tu mensaje me llegó. Te respondo lo antes posible.';
       } else {
