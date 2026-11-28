@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#13111C">
+<meta name="theme-color" content="#0B0910">
 <title>Vertex — Diseño web en Corrientes</title>
-<meta name="description" content="Diseño sitios claros, lindos y que funcionan en Corrientes: para que tus clientes te escriban, te pidan turno o te compren.">
+<meta name="description" content="Diseño y desarrollo sitios web en Corrientes. Webs claras, lindas y que funcionan, para que tus clientes te encuentren.">
 <link rel="canonical" href="https://bogadosofia.github.io/Vertex/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vertex">
 <meta property="og:locale" content="es_AR">
 <meta property="og:url" content="https://bogadosofia.github.io/Vertex/">
 <meta property="og:title" content="Vertex — Diseño web en Corrientes">
-<meta property="og:description" content="Webs que conectan tu negocio con tus clientes. Diseño sitios claros, lindos y que funcionan.">
+<meta property="og:description" content="Diseño y desarrollo sitios web. Webs claras, lindas y que funcionan, para que tus clientes te encuentren.">
 <meta property="og:image" content="https://bogadosofia.github.io/Vertex/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vertex. Webs que conectan tu negocio con tus clientes.">
+<meta property="og:image:alt" content="Vertex. Diseño y desarrollo sitios web.">
 <meta name="twitter:card" content="summary_large_image">
 <!-- TODO VERTEX: cuando tengas los archivos finales del logo y el monograma, reemplazar los íconos de icons/ y og-image.png (hoy están generados con la tipografía Syne). -->
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -24,132 +24,129 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Syne:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Syne:wght@700&display=swap" rel="stylesheet">
 <style>
   :root{
     /* Marca Vertex */
-    --bg:#13111C;
-    --card:#1C1928;
-    --chip:#2A2540;          /* chips y campos */
-    --border:#2E2A42;
-    --text:#EEEDFE;
-    --text-body:#C9C6DC;     /* párrafos */
-    --text-soft:#A9A6BF;
-    --accent:#8B83E8;        /* botones y links */
-    --accent-hover:#A49DF0;
-    --on-accent:#13111C;     /* texto sobre botones */
-    --pink:#ED93B1;          /* detalles y etiquetas. TODO VERTEX: confirmar el código final del rosa */
-    --field-border:#6B6589;  /* borde de campos: 3:1 sobre las tarjetas, para que se distingan */
-    --error:#F4A3A3;
-    --success:#9BE3B5;
+    --bg:#0B0910;
+    --card:#15121C;
+    --line:rgba(255,255,255,0.08);
+    --text:#FFFFFF;
+    --text-2:#B9B4C7;        /* texto secundario */
+    --text-soft:#8E899E;     /* texto suave */
+    --pink:#ED93B1;          /* acento único. TODO VERTEX: confirmar el código final del rosa */
+    --pink-hover:#F3ADC4;
+    --on-pink:#0B0910;       /* texto sobre botones rosas */
+    --pink-soft:rgba(237,147,177,0.45); /* borde de hover */
+    --field-bg:#1C1824;
+    --field-border:#6E6880;  /* 3:1 sobre las tarjetas, para que los campos se distingan */
+    --error:#FFB4B4;
+    --success:#A8EBC2;
 
-    --font-title:'Syne', system-ui, sans-serif;
-    --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-logo:'Syne', system-ui, sans-serif;
+    --font:'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-    --h1:38px; --h2:28px; --h3:22px;
+    --hero-title:72px;
+    --h2:30px;
+    --h3:20px;
     --radius:20px;
     --pill:999px;
     --gutter:16px;
-    --section:88px;
+    --section:96px;
   }
-  @media (min-width:768px){
-    :root{ --h1:48px; --h2:34px; --gutter:32px; --section:120px; }
-  }
-  @media (min-width:1100px){
-    :root{ --h1:56px; --h2:40px; --section:144px; }
-  }
+  @media (min-width:768px){ :root{ --hero-title:110px; --h2:38px; --gutter:32px; --section:128px; } }
+  @media (min-width:1100px){ :root{ --hero-title:140px; --h2:44px; --h3:21px; --section:152px; } }
 
   *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;}
+  html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%;}
   body{
     background:var(--bg);
-    color:var(--text-body);
-    font-family:var(--font-body);
-    font-size:17px;
-    line-height:1.6;
+    color:var(--text-2);
+    font-family:var(--font);
+    font-weight:400;
+    font-size:16px;
+    line-height:1.7;
     overflow-x:hidden;
   }
   img{max-width:100%;display:block;}
-  a{color:var(--accent);}
+  a{color:inherit;}
   ul,ol{list-style:none;}
-  h1,h2,h3{font-family:var(--font-title);font-weight:700;color:var(--text);line-height:1.12;letter-spacing:-0.01em;}
-  h1{font-size:var(--h1);}
-  h2{font-size:var(--h2);}
-  h3{font-size:var(--h3);line-height:1.25;}
+  h1,h2,h3{color:var(--text);font-weight:600;line-height:1.15;}
+  h2{font-size:var(--h2);letter-spacing:-0.01em;}
+  h3{font-size:var(--h3);line-height:1.3;}
+  .pink{color:var(--pink);}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-  :focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px;}
+  :focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:10px;}
 
-  .skip{position:absolute;left:var(--gutter);top:-60px;z-index:200;background:var(--accent);color:var(--on-accent);padding:12px 20px;border-radius:var(--pill);font-weight:600;text-decoration:none;}
+  .skip{position:absolute;left:var(--gutter);top:-60px;z-index:200;background:var(--pink);color:var(--on-pink);padding:12px 20px;border-radius:var(--pill);font-weight:600;text-decoration:none;}
   .skip:focus{top:12px;}
 
-  .container{max-width:1180px;margin:0 auto;padding:0 var(--gutter);}
-  section{padding:var(--section) 0 0;}
+  .container{max-width:1200px;margin:0 auto;padding:0 var(--gutter);position:relative;}
+  main{overflow-x:hidden;overflow-x:clip;} /* los resplandores no generan desplazamiento horizontal */
+  section{padding:var(--section) 0 0;position:relative;}
 
+  /* Etiqueta de sección + línea que se desvanece */
   .label{
-    display:inline-block;
-    font-size:13px;
-    font-weight:600;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--pink);
-    margin-bottom:16px;
+    display:flex;align-items:center;gap:16px;
+    font-size:12px;font-weight:500;
+    letter-spacing:.24em;text-transform:uppercase;
+    color:var(--text);
+    margin-bottom:20px;
+    white-space:nowrap;
   }
-  .section-head{max-width:640px;margin-bottom:48px;}
-  .section-head p{margin-top:16px;}
+  @media (min-width:600px){ .label{letter-spacing:.32em;} }
+  .label::after{
+    content:'';flex:0 1 120px;min-width:24px;height:1px;
+    background:linear-gradient(90deg, var(--pink), rgba(237,147,177,0));
+  }
+  .section-head{max-width:680px;margin-bottom:56px;}
+  .section-head p{margin-top:18px;font-size:17px;}
+
+  /* Resplandores */
+  .glow{position:absolute;pointer-events:none;border-radius:50%;z-index:0;
+    background:radial-gradient(circle, rgba(237,147,177,var(--o,.25)) 0%, rgba(237,147,177,0) 65%);}
 
   /* Logo */
   .logo{
-    font-family:var(--font-title);
-    font-weight:700;
-    font-size:26px;
-    line-height:1;
-    color:var(--text);
-    text-decoration:none;
-    letter-spacing:-0.01em;
-    display:inline-flex;
-    align-items:center;
-    min-height:44px;
+    font-family:var(--font-logo);font-weight:700;
+    font-size:24px;line-height:1;color:var(--text);
+    text-decoration:none;letter-spacing:-0.01em;
+    display:inline-flex;align-items:center;min-height:44px;
   }
   .dot{color:var(--pink);}
 
   /* Botones */
   .btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    min-height:48px;
-    padding:12px 26px;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:50px;padding:12px 28px;
     border-radius:var(--pill);
-    font-family:var(--font-body);
-    font-size:16px;
-    font-weight:600;
-    line-height:1.2;
-    text-decoration:none;
-    border:1px solid transparent;
-    cursor:pointer;
-    transition:background-color .2s ease, border-color .2s ease, transform .2s ease;
+    font-family:var(--font);font-size:15px;font-weight:500;line-height:1.2;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;
+    transition:background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
   }
-  .btn svg{width:18px;height:18px;flex:none;}
-  .btn-primary{background:var(--accent);color:var(--on-accent);}
-  .btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px);}
-  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border);}
-  .btn-ghost:hover{border-color:var(--accent);}
-  .btn[disabled]{opacity:.7;cursor:wait;transform:none;}
+  .btn svg{width:18px;height:18px;flex:none;transition:transform .2s ease;}
+  .btn:hover svg{transform:translateX(3px);}
+  .btn-pink{background:var(--pink);color:var(--on-pink);font-weight:600;}
+  .btn-pink:hover{background:var(--pink-hover);}
+  .btn-outline{background:transparent;color:var(--text);border-color:rgba(255,255,255,.85);}
+  .btn-outline:hover{border-color:var(--pink);color:var(--pink);}
+  .btn-line{background:transparent;color:var(--text);border-color:var(--pink);}
+  .btn-line svg{color:var(--pink);}
+  .btn-line:hover{background:rgba(237,147,177,.1);}
+  .btn[disabled]{opacity:.7;cursor:wait;}
 
   /* HEADER */
   .site-header{
     position:sticky;top:0;z-index:100;
-    background:rgba(19,17,28,.88);
-    backdrop-filter:blur(12px);
-    -webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--border);
+    background:rgba(11,9,16,.85);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
   }
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;}
   .menu-toggle{
     display:inline-flex;align-items:center;justify-content:center;
-    width:44px;height:44px;
-    background:none;border:1px solid var(--border);border-radius:var(--pill);
+    width:44px;height:44px;background:none;
+    border:1px solid var(--line);border-radius:var(--pill);
     color:var(--text);cursor:pointer;
   }
   .menu-toggle svg{width:22px;height:22px;}
@@ -159,173 +156,189 @@
   .menu-toggle[aria-expanded="true"] .bar3{transform:translateY(-6px) rotate(-45deg);}
   .nav-menu{
     position:absolute;top:100%;left:0;right:0;
-    background:var(--bg);
-    border-bottom:1px solid var(--border);
-    padding:8px var(--gutter) 24px;
-    display:none;
+    background:var(--bg);border-bottom:1px solid var(--line);
+    padding:8px var(--gutter) 24px;display:none;
   }
   .nav-menu.open{display:block;}
   .nav-menu ul{display:flex;flex-direction:column;}
   .nav-menu li a{
     display:flex;align-items:center;min-height:52px;
-    color:var(--text);text-decoration:none;font-size:17px;
-    border-bottom:1px solid var(--border);
+    color:var(--text-2);text-decoration:none;font-size:16px;font-weight:500;
+    border-bottom:1px solid var(--line);
   }
-  .nav-menu .btn{width:100%;margin-top:20px;}
-  @media (min-width:860px){
+  .nav-menu li a[aria-current="true"]{color:var(--pink);}
+  .nav-cta{width:100%;margin-top:20px;}
+  .nav-cta-desk{display:none;}
+  @media (min-width:960px){
+    .nav{display:grid;grid-template-columns:1fr auto 1fr;}
     .menu-toggle{display:none;}
-    .nav-menu{position:static;display:flex;align-items:center;gap:36px;padding:0;background:none;border:0;}
-    .nav-menu ul{flex-direction:row;gap:32px;}
-    .nav-menu li a{border:0;min-height:44px;font-size:15px;color:var(--text-body);transition:color .2s ease;}
+    .nav-menu{position:static;display:block;padding:0;background:none;border:0;}
+    .nav-menu ul{flex-direction:row;gap:36px;}
+    .nav-menu li a{border:0;min-height:44px;font-size:14px;position:relative;transition:color .2s ease;}
     .nav-menu li a:hover{color:var(--text);}
-    .nav-menu .btn{width:auto;margin:0;min-height:44px;padding:10px 22px;font-size:15px;}
+    .nav-menu li a[aria-current="true"]{color:var(--pink);}
+    .nav-menu li a[aria-current="true"]::after{content:'';position:absolute;left:0;right:0;bottom:8px;height:1px;background:var(--pink);}
+    .nav-menu .nav-cta{display:none;}
+    .nav-cta-desk{display:inline-flex;justify-self:end;min-height:44px;padding:10px 22px;font-size:14px;}
   }
 
   /* HERO */
-  .hero{padding-top:56px;}
-  .hero-grid{display:grid;gap:40px;align-items:center;}
-  .hero h1{max-width:13ch;}
-  .hero-sub{margin-top:20px;font-size:18px;max-width:34em;}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;}
-  .hero-mark{
-    position:relative;
-    aspect-ratio:1/1;
-    max-width:440px;
-    width:100%;
-    justify-self:center;
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    display:flex;align-items:center;justify-content:center;
-    overflow:hidden;
+  .hero{padding:48px 0 0;overflow:hidden;}
+  .hero .glow-a{width:620px;height:620px;right:-220px;top:-160px;--o:.22;}
+  .hero .glow-b{width:420px;height:420px;left:-240px;bottom:-120px;--o:.15;}
+  .hero-grid{display:grid;gap:8px;position:relative;z-index:1;}
+  .hero-eyebrow{margin-bottom:12px;}
+  .hero-title{
+    font-family:var(--font-logo);font-weight:700;
+    font-size:var(--hero-title);line-height:.95;letter-spacing:-0.035em;
+    color:var(--text);
   }
-  .hero-mark svg{position:absolute;inset:0;width:100%;height:100%;}
-  .hero-mark > span{
-    position:relative;
-    font-family:var(--font-title);font-weight:700;
-    font-size:clamp(110px, 34vw, 190px);
-    line-height:1;color:var(--text);letter-spacing:-0.03em;
+  .hero-sub{
+    margin-top:24px;
+    font-size:28px;font-weight:300;line-height:1.25;color:var(--text);
   }
+  .hero-sub strong{font-weight:600;color:var(--pink);}
+  .hero-lead{margin-top:20px;font-size:17px;max-width:30em;color:var(--text-2);}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;}
+  .hero-art{position:relative;height:300px;margin:8px calc(var(--gutter) * -1) 0;}
+  .hero-art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+  .scroll-cue{
+    display:flex;justify-content:center;
+    padding:24px 0 8px;position:relative;z-index:1;
+  }
+  .scroll-cue a{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:44px;height:68px;border:1px solid rgba(255,255,255,.35);border-radius:var(--pill);
+    color:var(--text);
+  }
+  .scroll-cue svg{width:18px;height:18px;animation:bob 2.2s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(-4px);}50%{transform:translateY(5px);}}
   @media (max-width:599px){
-    .hero-mark{max-width:none;aspect-ratio:16/9;}
-    .hero-mark > span{font-size:96px;}
     .hero-actions .btn{flex:1 1 100%;}
+    .hero .glow-a{width:420px;height:420px;right:-300px;top:-260px;} /* lejos del texto */
+    .hero .glow-b{bottom:-260px;}
   }
   @media (min-width:900px){
-    .hero{padding-top:96px;}
-    .hero-grid{grid-template-columns:1.25fr 1fr;gap:64px;}
+    .hero{padding-top:0;}
+    .hero-grid{
+      grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+      align-items:center;
+      min-height:calc(100svh - 73px - 116px);
+      min-height:max(560px, calc(100svh - 73px - 116px));
+      padding-top:56px;
+    }
+    .hero-sub{font-size:40px;}
+    .hero-art{height:100%;min-height:520px;margin:0 calc(var(--gutter) * -1) 0 0;}
+    .scroll-cue{padding:28px 0 48px;}
   }
+
+  /* Curvas: se dibujan al cargar (solo CSS, si no hay animación quedan dibujadas igual) */
+  .curve{fill:none;stroke:var(--pink);stroke-linecap:round;}
+  .draw{stroke-dasharray:1;animation:draw 2.2s cubic-bezier(.65,0,.35,1) both;}
+  .draw.d2{animation-delay:.25s;}
+  .draw.d3{animation-delay:.5s;}
+  @keyframes draw{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
+  .spark{transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-in-out 1.8s infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(.82);opacity:.75;}}
+
+  /* Tarjetas */
+  .card{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .card:hover{border-color:var(--pink-soft);}
 
   /* HISTORIA */
-  .story-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    padding:40px 24px;
-    display:grid;gap:28px;align-items:center;
-  }
-  .story-card h2{max-width:20ch;}
-  .story-card p{margin-top:16px;font-size:19px;max-width:30em;}
-  .story-card p strong{color:var(--text);font-weight:600;}
-  .story-lines{width:100%;max-width:220px;height:auto;justify-self:center;}
-  @media (min-width:768px){
-    .story-card{grid-template-columns:1fr 220px;padding:56px;gap:48px;}
-  }
+  .story{padding:40px 24px;overflow:hidden;display:grid;gap:24px;}
+  .story h2{max-width:18ch;position:relative;}
+  .story p{margin-top:18px;font-size:18px;max-width:30em;position:relative;}
+  .story p strong{color:var(--text);font-weight:500;}
+  .story-curve{position:absolute;right:0;bottom:0;width:70%;max-width:460px;height:auto;opacity:.9;}
+  @media (min-width:768px){ .story{padding:64px;min-height:340px;} .story h2,.story p{max-width:min(30em,62%);} }
+  @media (max-width:767px){ .story{padding-bottom:150px;} }
 
   /* SERVICIOS */
-  .services-grid{display:grid;gap:16px;}
+  .services .glow{width:460px;height:460px;left:-260px;top:120px;--o:.14;}
+  .services-grid{display:grid;gap:16px;position:relative;z-index:1;}
   @media (min-width:640px){ .services-grid{grid-template-columns:repeat(2,1fr);gap:20px;} }
   @media (min-width:1100px){ .services-grid{grid-template-columns:repeat(4,1fr);} }
-  .card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    padding:28px 24px;
-  }
+  .service{padding:32px 26px;}
   .icon{
-    width:52px;height:52px;border-radius:16px;
-    background:var(--chip);
+    width:52px;height:52px;border-radius:50%;
+    border:1px solid rgba(237,147,177,.35);
     display:flex;align-items:center;justify-content:center;
-    color:var(--accent);
-    margin-bottom:22px;
+    color:var(--pink);margin-bottom:24px;
   }
-  .icon svg{width:26px;height:26px;}
-  .card h3{margin-bottom:10px;}
-  .card p{font-size:16px;}
+  .icon svg{width:24px;height:24px;}
+  .service h3{margin-bottom:10px;}
+  .service p{font-size:15px;}
 
-  /* PROCESO */
+  /* CÓMO TRABAJO */
   .steps{display:grid;gap:16px;}
   @media (min-width:640px){ .steps{grid-template-columns:repeat(2,1fr);gap:20px;} }
   @media (min-width:1100px){ .steps{grid-template-columns:repeat(4,1fr);} }
-  .step{position:relative;padding:28px 0 0;border-top:1px solid var(--border);}
+  .step{padding:30px 26px;}
   .step-num{
-    display:block;
-    font-size:13px;font-weight:600;letter-spacing:.14em;
-    color:var(--pink);
-    margin-bottom:14px;
+    display:flex;align-items:center;gap:12px;
+    font-size:13px;font-weight:500;letter-spacing:.2em;color:var(--text);
+    margin-bottom:22px;
   }
+  .step-num svg{width:14px;height:14px;color:var(--pink);flex:none;}
   .step h3{margin-bottom:10px;}
-  .step p{font-size:16px;max-width:26em;}
+  .step p{font-size:15px;}
 
   /* TRABAJOS */
-  .work-grid{display:grid;gap:20px;}
+  .work .glow{width:520px;height:520px;right:-300px;top:40px;--o:.14;}
+  .work-grid{display:grid;gap:20px;position:relative;z-index:1;}
   @media (min-width:760px){ .work-grid{grid-template-columns:repeat(2,1fr);gap:24px;} }
-  .work{
-    display:flex;flex-direction:column;
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    overflow:hidden;
-    text-decoration:none;
-    color:inherit;
-    transition:border-color .2s ease, transform .2s ease;
-  }
-  .work:hover{border-color:var(--accent);transform:translateY(-2px);}
-  .work:focus-visible{border-radius:var(--radius);}
-  .work-shot{aspect-ratio:16/10;background:var(--chip);border-bottom:1px solid var(--border);overflow:hidden;}
-  .work-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;}
-  .work-body{padding:24px;display:flex;flex-direction:column;gap:8px;flex:1;}
-  .work-type{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);}
+  .project{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;}
+  .project:hover{transform:translateY(-3px);}
+  .project:focus-visible{border-radius:var(--radius);}
+  .project-shot{aspect-ratio:16/10;background:var(--field-bg);border-bottom:1px solid var(--line);overflow:hidden;}
+  .project-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease;}
+  .project:hover .project-shot img{transform:scale(1.03);}
+  .project-body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .project-type{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--text-2);}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
-  .tags li{font-size:14px;line-height:1.3;color:var(--text-body);background:var(--chip);border-radius:var(--pill);padding:7px 14px;}
-  .work-link{margin-top:auto;padding-top:16px;font-size:15px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:6px;}
-  .work-link svg{width:16px;height:16px;}
+  .tags li{font-size:13px;line-height:1.3;color:var(--text-2);border:1px solid var(--line);border-radius:var(--pill);padding:7px 14px;}
+  .project-link{margin-top:auto;padding-top:18px;font-size:15px;font-weight:500;color:var(--text);display:inline-flex;align-items:center;gap:8px;}
+  .project-link svg{width:16px;height:16px;color:var(--pink);}
 
   /* SOBRE MÍ */
   .about{display:grid;gap:40px;align-items:center;}
   .about-art{
-    width:100%;max-width:360px;aspect-ratio:1/1;
-    border-radius:var(--radius);
-    background:var(--card);
-    border:1px solid var(--border);
+    width:100%;max-width:380px;aspect-ratio:1/1;overflow:hidden;
     display:flex;align-items:center;justify-content:center;
-    overflow:hidden;
   }
-  .about-art svg{width:72%;height:auto;}
+  .about-art svg{width:100%;height:100%;}
   .about-text p + p{margin-top:16px;}
-  .about-text h2{margin-bottom:20px;}
-  @media (max-width:599px){ .about-art{max-width:200px;} }
-  @media (min-width:860px){ .about{grid-template-columns:360px 1fr;gap:72px;} }
+  .about-text h2{margin-bottom:22px;}
+  .about-text p{font-size:17px;}
+  @media (max-width:599px){ .about-art{max-width:240px;} }
+  @media (min-width:860px){ .about{grid-template-columns:380px 1fr;gap:80px;} }
 
   /* CONTACTO */
-  .contact{display:grid;gap:40px;align-items:start;}
-  .contact-intro p{margin-top:16px;max-width:28em;}
-  @media (min-width:960px){ .contact{grid-template-columns:1fr 1.25fr;gap:72px;} }
-  .form{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 20px;}
+  .contact-sec .glow{width:520px;height:520px;left:-280px;bottom:-200px;--o:.16;}
+  .contact{display:grid;gap:40px;align-items:start;position:relative;z-index:1;}
+  .contact-intro p{margin-top:18px;max-width:28em;font-size:17px;}
+  @media (min-width:960px){ .contact{grid-template-columns:1fr 1.25fr;gap:80px;} }
+  .form{padding:28px 20px;}
+  .form:hover{border-color:var(--line);}
   @media (min-width:640px){ .form{padding:40px;} .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;} }
-  .form-legend{font-size:14px;color:var(--text-soft);margin-bottom:22px;}
+  .form-legend{font-size:14px;color:var(--text-2);margin-bottom:22px;}
   .req{color:var(--pink);}
-  .opt{font-weight:400;color:var(--text-soft);}
+  .opt{font-weight:400;color:var(--text-2);}
   .field{margin-bottom:20px;}
-  .field label{display:block;font-size:14px;font-weight:600;color:var(--text);margin-bottom:8px;}
+  .field label{display:block;font-size:14px;font-weight:500;color:var(--text);margin-bottom:8px;}
   .field input,.field select,.field textarea{
-    width:100%;min-height:48px;
-    background:var(--chip);
+    width:100%;min-height:50px;
+    background:var(--field-bg);
     border:1px solid var(--field-border);
-    border-radius:14px;
-    padding:12px 16px;
-    color:var(--text);
-    font-family:inherit;
+    border-radius:14px;padding:12px 16px;
+    color:var(--text);font-family:inherit;
     font-size:16px; /* evita el zoom automático en iOS */
     line-height:1.4;
     transition:border-color .2s ease, box-shadow .2s ease;
@@ -334,12 +347,12 @@
   .field input::placeholder,.field textarea::placeholder{color:var(--text-soft);opacity:1;}
   .field select{
     appearance:none;-webkit-appearance:none;cursor:pointer;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A9A6BF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ED93B1' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat:no-repeat;background-position:right 16px center;padding-right:42px;
   }
   .field select option{background:var(--card);color:var(--text);}
   .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{
-    outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,131,232,.45);
+    outline:none;border-color:var(--pink);box-shadow:0 0 0 3px rgba(237,147,177,.3);
   }
   .field [aria-invalid="true"]{border-color:var(--error);}
   .field-error{margin-top:6px;font-size:14px;color:var(--error);}
@@ -352,14 +365,14 @@
   .form-status.error{color:var(--error);}
 
   /* FOOTER */
-  .site-footer{margin-top:var(--section);border-top:1px solid var(--border);padding:36px 0;}
+  .site-footer{margin-top:var(--section);border-top:1px solid var(--line);padding:36px 0;}
   .footer-inner{display:flex;flex-direction:column;gap:8px;}
-  .site-footer p{font-size:14px;color:var(--text-soft);}
+  .site-footer p{font-size:14px;color:var(--text-2);}
   @media (min-width:768px){ .footer-inner{flex-direction:row;align-items:center;justify-content:space-between;} }
 
-  /* Animación suave: el contenido siempre es visible; solo se anima al entrar en pantalla */
-  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
-  .reveal.in{animation:rise .6s ease both;}
+  /* Entrada suave: el contenido siempre es visible, solo se anima al entrar en pantalla (requiere JS) */
+  @keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+  .reveal.in{animation:rise .7s ease both;}
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
@@ -374,7 +387,7 @@
   <nav class="container nav" aria-label="Principal">
     <a href="#inicio" class="logo" aria-label="Vertex, inicio">Vertex<span class="dot">.</span></a>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
         <line class="bar bar1" x1="4" y1="6" x2="20" y2="6"/>
         <line class="bar bar2" x1="4" y1="12" x2="20" y2="12"/>
         <line class="bar bar3" x1="4" y1="18" x2="20" y2="18"/>
@@ -382,93 +395,125 @@
     </button>
     <div class="nav-menu" id="navMenu">
       <ul>
+        <li><a href="#inicio" aria-current="true">Inicio</a></li>
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#trabajos">Trabajos</a></li>
         <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#contacto">Contacto</a></li>
       </ul>
-      <a href="#contacto" class="btn btn-primary">Empezar proyecto</a>
+      <a href="#contacto" class="btn btn-line nav-cta">Empezar proyecto
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
     </div>
+    <a href="#contacto" class="btn btn-line nav-cta-desk">Empezar proyecto
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
   </nav>
 </header>
 
 <main id="contenido">
 
 <!-- HERO -->
-<section class="hero" id="inicio">
+<section class="hero" id="inicio" aria-labelledby="hero-titulo">
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div>
-      <span class="label">Diseño web · Corrientes</span>
-      <h1>Webs que conectan tu negocio con tus clientes.</h1>
-      <p class="hero-sub">Diseño sitios claros, lindos y que funcionan: para que te escriban, te pidan turno o te compren.</p>
+      <p class="label hero-eyebrow">Diseño web · Corrientes</p>
+      <h1 class="hero-title" id="hero-titulo">Vertex<span class="dot">.</span></h1>
+      <p class="hero-sub">Diseño y desarrollo<br><strong>sitios web.</strong></p>
+      <p class="hero-lead">Webs claras, lindas y que funcionan. Para que tus clientes te encuentren.</p>
       <div class="hero-actions">
-        <a href="#contacto" class="btn btn-primary">
-          Empezar proyecto
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <a href="#contacto" class="btn btn-pink">Empezar proyecto
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="#trabajos" class="btn btn-ghost">Ver trabajos</a>
+        <a href="#trabajos" class="btn btn-outline">Ver trabajos</a>
       </div>
     </div>
-    <div class="hero-mark" aria-hidden="true">
-      <svg viewBox="0 0 400 400" preserveAspectRatio="xMaxYMax slice" fill="none">
-        <path d="M-20 70 L320 320" stroke="#2E2A42" stroke-width="1.5"/>
-        <path d="M420 60 L320 320" stroke="#2E2A42" stroke-width="1.5"/>
-        <circle cx="320" cy="320" r="6" fill="#ED93B1"/>
+    <!-- Dos curvas que se cruzan: el cruce es el vértice -->
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 640 600" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <radialGradient id="sparkGlow">
+            <stop offset="0" stop-color="#ED93B1" stop-opacity=".55"/>
+            <stop offset=".45" stop-color="#ED93B1" stop-opacity=".16"/>
+            <stop offset="1" stop-color="#ED93B1" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- ecos suaves -->
+        <path class="curve draw d3" pathLength="1" stroke-width="1" stroke-opacity=".18" d="M-40 560 C 140 520, 300 420, 370 330 S 560 90, 700 40"/>
+        <path class="curve draw d3" pathLength="1" stroke-width="1" stroke-opacity=".14" d="M700 580 C 560 540, 440 430, 370 330 S 230 70, 120 -20"/>
+        <!-- las dos líneas principales -->
+        <path class="curve draw" pathLength="1" stroke-width="1.6" stroke-opacity=".9" d="M-40 520 C 140 500, 290 410, 370 300 S 540 60, 700 0"/>
+        <path class="curve draw d2" pathLength="1" stroke-width="1.6" stroke-opacity=".7" d="M700 600 C 540 560, 440 430, 370 300 S 260 40, 160 -40"/>
+        <!-- el vértice -->
+        <g class="spark">
+          <circle cx="370" cy="300" r="110" fill="url(#sparkGlow)"/>
+          <path fill="#ED93B1" d="M370 262 C 373 290, 380 297, 408 300 C 380 303, 373 310, 370 338 C 367 310, 360 303, 332 300 C 360 297, 367 290, 370 262 Z"/>
+          <circle cx="370" cy="300" r="3.5" fill="#FFFFFF"/>
+        </g>
       </svg>
-      <span>Vx<span class="dot">.</span></span>
     </div>
+  </div>
+  <div class="scroll-cue">
+    <a href="#historia" aria-label="Bajar a la siguiente sección">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </a>
   </div>
 </section>
 
 <!-- LA HISTORIA -->
-<section aria-labelledby="historia-titulo">
+<section id="historia" aria-labelledby="historia-titulo">
   <div class="container">
-    <div class="story-card reveal">
+    <div class="card story reveal">
+      <svg class="story-curve" viewBox="0 0 460 260" fill="none" aria-hidden="true">
+        <path class="curve" stroke-width="1.4" stroke-opacity=".7" d="M60 300 C 140 240, 220 190, 300 150 S 420 80, 480 40"/>
+        <path class="curve" stroke-width="1.4" stroke-opacity=".45" d="M480 270 C 420 230, 360 190, 300 150 S 200 60, 150 -20"/>
+        <circle cx="300" cy="150" r="34" fill="#ED93B1" fill-opacity=".14"/>
+        <path fill="#ED93B1" d="M300 136 C 301 147, 303 149, 314 150 C 303 151, 301 153, 300 164 C 299 153, 297 151, 286 150 C 297 149, 299 147, 300 136 Z"/>
+      </svg>
       <div>
-        <span class="label">La historia</span>
-        <h2 id="historia-titulo">Un vértice es el punto donde dos líneas se encuentran.</h2>
+        <p class="label">La historia</p>
+        <h2 id="historia-titulo">Un vértice es el punto donde <span class="pink">dos líneas</span> se encuentran.</h2>
         <p><strong>Vertex es eso:</strong> el punto donde tu negocio y tus clientes se encuentran.</p>
       </div>
-      <svg class="story-lines" viewBox="0 0 220 180" fill="none" aria-hidden="true">
-        <path d="M14 14 L110 160" stroke="#8B83E8" stroke-width="2" stroke-linecap="round"/>
-        <path d="M206 14 L110 160" stroke="#8B83E8" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="110" cy="160" r="9" fill="#ED93B1"/>
-      </svg>
     </div>
   </div>
 </section>
 
 <!-- SERVICIOS -->
-<section id="servicios" aria-labelledby="servicios-titulo">
+<section id="servicios" class="services" aria-labelledby="servicios-titulo">
+  <div class="glow" aria-hidden="true"></div>
   <div class="container">
     <div class="section-head reveal">
-      <span class="label">Servicios</span>
-      <h2 id="servicios-titulo">Lo que hago por tu negocio</h2>
+      <p class="label">Servicios</p>
+      <h2 id="servicios-titulo">Lo que hago por tu <span class="pink">negocio</span></h2>
     </div>
     <div class="services-grid">
-      <article class="card reveal">
+      <article class="card service reveal">
         <div class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
         </div>
         <h3>Diseño web</h3>
         <p>Diseño tu sitio a medida, con tu marca, para que quien entre entienda rápido qué hacés y cómo contactarte.</p>
       </article>
-      <article class="card reveal">
+      <article class="card service reveal">
         <div class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.1 11.1a2 2 0 0 1-2 1.9H8.1a2 2 0 0 1-2-1.9L5 8z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.1 11.1a2 2 0 0 1-2 1.9H8.1a2 2 0 0 1-2-1.9L5 8z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg>
         </div>
         <h3>Tiendas online</h3>
         <p>Tu catálogo con carrito, pedidos que te llegan por WhatsApp y un panel para que cargues tus productos.</p>
       </article>
-      <article class="card reveal">
+      <article class="card service reveal">
         <div class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 15l2.2 2 4.8-4.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 15l2.2 2 4.8-4.5"/></svg>
         </div>
         <h3>Turnos y consultas por WhatsApp</h3>
         <p>Botones y formularios para que te pidan turno o te hagan consultas directo por WhatsApp.</p>
       </article>
-      <article class="card reveal">
+      <article class="card service reveal">
         <div class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
         </div>
         <h3>Ajustes y cambios</h3>
         <p>Si ya tenés una web, la reviso y la mejoro. También cambio textos, fotos y secciones cuando lo necesitás.</p>
@@ -481,27 +526,27 @@
 <section id="como-trabajo" aria-labelledby="proceso-titulo">
   <div class="container">
     <div class="section-head reveal">
-      <span class="label">Cómo trabajo</span>
-      <h2 id="proceso-titulo">Cuatro pasos, sin vueltas</h2>
+      <p class="label">Cómo trabajo</p>
+      <h2 id="proceso-titulo">Cuatro pasos, <span class="pink">sin vueltas</span></h2>
     </div>
     <ol class="steps">
-      <li class="step reveal">
-        <span class="step-num" aria-hidden="true">01</span>
+      <li class="card step reveal">
+        <span class="step-num"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0 C 10.6 8, 12 9.4, 20 10 C 12 10.6, 10.6 12, 10 20 C 9.4 12, 8 10.6, 0 10 C 8 9.4, 9.4 8, 10 0 Z"/></svg>01</span>
         <h3>Charlamos</h3>
         <p>Me contás de tu negocio, qué querés lograr y a quién le querés hablar.</p>
       </li>
-      <li class="step reveal">
-        <span class="step-num" aria-hidden="true">02</span>
+      <li class="card step reveal">
+        <span class="step-num"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0 C 10.6 8, 12 9.4, 20 10 C 12 10.6, 10.6 12, 10 20 C 9.4 12, 8 10.6, 0 10 C 8 9.4, 9.4 8, 10 0 Z"/></svg>02</span>
         <h3>Te muestro una idea</h3>
         <p>Te muestro una propuesta de diseño para que la veas antes de construir nada.</p>
       </li>
-      <li class="step reveal">
-        <span class="step-num" aria-hidden="true">03</span>
+      <li class="card step reveal">
+        <span class="step-num"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0 C 10.6 8, 12 9.4, 20 10 C 12 10.6, 10.6 12, 10 20 C 9.4 12, 8 10.6, 0 10 C 8 9.4, 9.4 8, 10 0 Z"/></svg>03</span>
         <h3>La construimos</h3>
         <p>Armo la web, te muestro los avances y sumo tus comentarios en cada etapa.</p>
       </li>
-      <li class="step reveal">
-        <span class="step-num" aria-hidden="true">04</span>
+      <li class="card step reveal">
+        <span class="step-num"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0 C 10.6 8, 12 9.4, 20 10 C 12 10.6, 10.6 12, 10 20 C 9.4 12, 8 10.6, 0 10 C 8 9.4, 9.4 8, 10 0 Z"/></svg>04</span>
         <h3>La publicamos</h3>
         <p>La publico, la revisamos juntos y queda lista para compartir con tus clientes.</p>
       </li>
@@ -510,64 +555,65 @@
 </section>
 
 <!-- TRABAJOS -->
-<section id="trabajos" aria-labelledby="trabajos-titulo">
+<section id="trabajos" class="work" aria-labelledby="trabajos-titulo">
+  <div class="glow" aria-hidden="true"></div>
   <div class="container">
     <div class="section-head reveal">
-      <span class="label">Trabajos</span>
-      <h2 id="trabajos-titulo">Algunos proyectos</h2>
+      <p class="label">Trabajos</p>
+      <h2 id="trabajos-titulo">Algunos <span class="pink">proyectos</span></h2>
       <p>Sitios que diseñé y construí. Tocá cualquiera para verlo publicado.</p>
     </div>
     <!-- TODO VERTEX: revisar el tipo de proyecto y las etiquetas de cada tarjeta (las armé mirando cada sitio). -->
     <div class="work-grid">
-      <a class="work reveal" href="https://bogadosofia.github.io/Celina-Segundo/" target="_blank" rel="noopener">
-        <div class="work-shot"><img src="img/celi-segundo.webp" alt="Página de inicio del sitio de Celi Segundo" width="1200" height="750" loading="lazy" decoding="async"></div>
-        <div class="work-body">
-          <span class="work-type">Página de venta · mentoría</span>
+      <a class="card project reveal" href="https://bogadosofia.github.io/Celina-Segundo/" target="_blank" rel="noopener">
+        <div class="project-shot"><img src="img/celi-segundo.webp" alt="Página de inicio del sitio de Celi Segundo" width="1200" height="750" loading="lazy" decoding="async"></div>
+        <div class="project-body">
+          <span class="project-type">Página de venta · mentoría</span>
           <h3>Celi Segundo</h3>
           <ul class="tags" aria-label="Qué incluye">
             <li>Programa por plataforma</li>
             <li>Precios y cronograma</li>
             <li>Consultas por WhatsApp</li>
           </ul>
-          <span class="work-link">Ver sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
+          <span class="project-link">Ver sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
         </div>
       </a>
-      <a class="work reveal" href="https://bogadosofia.github.io/la-torre-oscura/" target="_blank" rel="noopener">
-        <div class="work-shot"><img src="img/la-torre-oscura.webp" alt="Página de inicio del sitio de La Torre Oscura" width="1200" height="750" loading="lazy" decoding="async"></div>
-        <div class="work-body">
-          <span class="work-type">Sitio · club de ajedrez escolar</span>
+      <a class="card project reveal" href="https://bogadosofia.github.io/la-torre-oscura/" target="_blank" rel="noopener">
+        <div class="project-shot"><img src="img/la-torre-oscura.webp" alt="Página de inicio del sitio de La Torre Oscura" width="1200" height="750" loading="lazy" decoding="async"></div>
+        <div class="project-body">
+          <span class="project-type">Sitio · club de ajedrez escolar</span>
           <h3>La Torre Oscura</h3>
           <ul class="tags" aria-label="Qué incluye">
             <li>Formulario de inscripción</li>
             <li>Horarios y reglamento</li>
           </ul>
-          <span class="work-link">Ver sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
+          <span class="project-link">Ver sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
         </div>
       </a>
-      <a class="work reveal" href="https://bogadosofia.github.io/Encinas/" target="_blank" rel="noopener">
-        <div class="work-shot"><img src="img/encinas.webp" alt="Página de inicio del sitio de Encinas" width="1200" height="750" loading="lazy" decoding="async"></div>
-        <div class="work-body">
-          <span class="work-type">Sitio · estudio de diseño gráfico</span>
+      <a class="card project reveal" href="https://bogadosofia.github.io/Encinas/" target="_blank" rel="noopener">
+        <div class="project-shot"><img src="img/encinas.webp" alt="Página de inicio del sitio de Encinas" width="1200" height="750" loading="lazy" decoding="async"></div>
+        <div class="project-body">
+          <span class="project-type">Sitio · estudio de diseño gráfico</span>
           <h3>Encinas</h3>
           <ul class="tags" aria-label="Qué incluye">
             <li>Muestra de trabajos</li>
             <li>Servicios y proceso</li>
           </ul>
-          <span class="work-link">Ver sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
+          <span class="project-link">Ver sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
         </div>
       </a>
       <!-- FirVet es una demo propia, no una clienta: se muestra como concepto. -->
-      <a class="work reveal" href="https://bogadosofia.github.io/FirVet/" target="_blank" rel="noopener">
-        <div class="work-shot"><img src="img/veterinaria.webp" alt="Página de inicio del concepto de sitio para una veterinaria" width="1200" height="750" loading="lazy" decoding="async"></div>
-        <div class="work-body">
-          <span class="work-type">Concepto · veterinaria</span>
+      <a class="card project reveal" href="https://bogadosofia.github.io/FirVet/" target="_blank" rel="noopener">
+        <div class="project-shot"><img src="img/veterinaria.webp" alt="Página de inicio del concepto de sitio para una veterinaria" width="1200" height="750" loading="lazy" decoding="async"></div>
+        <div class="project-body">
+          <span class="project-type">Concepto · veterinaria</span>
           <h3>Sitio para una veterinaria</h3>
           <ul class="tags" aria-label="Qué incluye">
             <li>Turnos por WhatsApp</li>
             <li>Tienda con carrito</li>
             <li>Panel de productos</li>
           </ul>
-          <span class="work-link">Ver concepto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
+          <span class="project-link">Ver concepto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></span>
         </div>
       </a>
     </div>
@@ -578,17 +624,21 @@
 <section id="sobre-mi" aria-labelledby="sobre-titulo">
   <div class="container about">
     <!-- TODO VERTEX: reemplazar este bloque por tu ilustración o avatar (sin foto), por ejemplo:
-         <img class="about-art" src="img/avatar.webp" alt="Ilustración de Sofi" width="720" height="720"> -->
-    <div class="about-art reveal" aria-hidden="true">
-      <svg viewBox="0 0 200 200" fill="none">
-        <circle cx="100" cy="100" r="84" stroke="#2E2A42" stroke-width="1.5"/>
-        <path d="M48 62 L100 146 L152 62" stroke="#8B83E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="100" cy="146" r="7" fill="#ED93B1"/>
+         <img class="card about-art" src="img/avatar.webp" alt="Ilustración de Sofi" width="760" height="760"> -->
+    <div class="card about-art reveal" aria-hidden="true">
+      <svg viewBox="0 0 380 380" fill="none">
+        <path class="curve" stroke-width="1.4" stroke-opacity=".75" d="M-20 300 C 80 280, 150 230, 190 190 S 300 80, 400 60"/>
+        <path class="curve" stroke-width="1.4" stroke-opacity=".45" d="M400 320 C 300 290, 230 240, 190 190 S 110 70, 60 -20"/>
+        <circle cx="190" cy="190" r="70" fill="url(#aboutGlow)"/>
+        <defs>
+          <radialGradient id="aboutGlow"><stop offset="0" stop-color="#ED93B1" stop-opacity=".4"/><stop offset="1" stop-color="#ED93B1" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path fill="#ED93B1" d="M190 166 C 192 184, 196 188, 214 190 C 196 192, 192 196, 190 214 C 188 196, 184 192, 166 190 C 184 188, 188 184, 190 166 Z"/>
       </svg>
     </div>
     <div class="about-text reveal">
-      <span class="label">Sobre mí</span>
-      <h2 id="sobre-titulo">Hola, soy Sofi</h2>
+      <p class="label">Sobre mí</p>
+      <h2 id="sobre-titulo">Hola, soy <span class="pink">Sofi</span></h2>
       <!-- TODO VERTEX: revisar este texto (es el que ya tenías, pasado a la voz nueva) y sumar con tus palabras por qué empezaste. -->
       <p>Empecé Vertex para ayudar a negocios como el tuyo a tener una presencia profesional en internet.</p>
       <p>Diseño sitios modernos, rápidos y que se ven bien en el celular. Para mí, una buena web no solo tiene que verse linda: también tiene que ayudarte a conseguir clientes.</p>
@@ -598,15 +648,16 @@
 </section>
 
 <!-- CONTACTO -->
-<section id="contacto" aria-labelledby="contacto-titulo">
+<section id="contacto" class="contact-sec" aria-labelledby="contacto-titulo">
+  <div class="glow" aria-hidden="true"></div>
   <div class="container contact">
     <div class="contact-intro reveal">
-      <span class="label">Contacto</span>
-      <h2 id="contacto-titulo">Contame qué necesitás</h2>
+      <p class="label">Contacto</p>
+      <h2 id="contacto-titulo">Contame qué <span class="pink">necesitás</span></h2>
       <p>Completá el formulario con lo que tengas en mente. Te respondo lo antes posible.</p>
     </div>
     <!-- TODO VERTEX: si algún día tenés un email de Vertex (no el personal), se puede sumar acá como alternativa. -->
-    <form class="form reveal" action="https://formspree.io/f/mvzeqlwj" method="POST" id="contactForm" novalidate aria-describedby="formLegend">
+    <form class="card form reveal" action="https://formspree.io/f/mvzeqlwj" method="POST" id="contactForm" novalidate aria-describedby="formLegend">
       <p class="form-legend" id="formLegend">Los campos con <span class="req" aria-hidden="true">*</span> son obligatorios.</p>
       <input type="hidden" name="_subject" value="Nueva consulta desde la web de Vertex">
       <div class="hp" aria-hidden="true"><label for="gotcha">No completar</label><input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
@@ -636,7 +687,9 @@
         <label for="message">Mensaje <span class="opt">(opcional)</span></label>
         <textarea id="message" name="mensaje" autocomplete="off" placeholder="Contame de tu negocio y qué te gustaría lograr"></textarea>
       </div>
-      <button type="submit" class="btn btn-primary" id="submitBtn">Enviar mensaje</button>
+      <button type="submit" class="btn btn-pink" id="submitBtn">Enviar mensaje
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -670,7 +723,24 @@
     if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
   });
 
-  /* Animación al entrar en pantalla: el contenido ya es visible; solo se suma un movimiento suave. */
+  /* Ítem activo del menú según la sección visible */
+  const navLinks = [...navMenu.querySelectorAll('ul a')];
+  const spy = { inicio:'inicio', historia:'inicio', servicios:'servicios', 'como-trabajo':'servicios', trabajos:'trabajos', 'sobre-mi':'sobre-mi', contacto:'contacto' };
+  if ('IntersectionObserver' in window) {
+    const so = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const target = spy[entry.target.id];
+        navLinks.forEach(a => {
+          if (a.getAttribute('href') === '#' + target) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(spy).forEach(id => { const el = document.getElementById(id); if (el) so.observe(el); });
+  }
+
+  /* Entrada suave: el contenido ya es visible; solo se suma un movimiento al entrar en pantalla */
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
